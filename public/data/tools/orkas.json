@@ -1,0 +1,32 @@
+{
+  "id": "orkas",
+  "name": "Orkas",
+  "category": "dev",
+  "insteadOf": "Claude Cowork (desktop project tasks and files)",
+  "hook": "Delegate a file-based project task and review the resulting documents in your workspace.",
+  "bullets": [
+    "Turn a brief and selected project files into editable reports, presentations, or spreadsheets",
+    "Have Commander coordinate the task with built-in specialists",
+    "Use the MIT-licensed desktop app with a supported model provider or optional Orkas-managed models"
+  ],
+  "features": [
+    "Local workspace",
+    "Agent coordination",
+    "Editable office outputs",
+    "Model provider choice"
+  ],
+  "setupSteps": [
+    "Install the desktop app on macOS or Windows, or follow the official repository source build instructions",
+    "Configure a supported model provider or choose the optional Orkas service",
+    "Open a project, select the relevant files, and send Commander the deliverable brief",
+    "Review the generated files in your workspace before sharing them"
+  ],
+  "details": "Orkas is an MIT-licensed desktop app for delegating file-based projects. For example, provide a project brief and a spreadsheet, then ask Commander and OfficeWorker to reconcile the data and prepare an editable summary. Commander coordinates the specialist work and keeps the deliverables in the local project workspace by default. Supported configured providers and optional Orkas-managed services handle model calls. Model usage can incur separate costs, and the selected services may process the data required for those calls.",
+  "setup": "Install on macOS or Windows and configure a supported model provider.",
+  "difficulty": "medium",
+  "link": "https://orkas.ai/?source=gh_swapfoss&lang=en",
+  "repo": "https://github.com/Orkas-AI/Orkas",
+  "tags": [
+    "install-and-use"
+  ]
+}
