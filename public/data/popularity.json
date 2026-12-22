@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-22T13:07:56.587Z",
+  "generatedAt": "2026-12-22T22:36:56.603Z",
   "source": "github",
   "tools": {
     "jellyfin": {
       "repo": "jellyfin/jellyfin",
       "host": "github",
-      "stars": 60797
+      "stars": 60808
     },
     "streamio": {
       "repo": "https://github.com/Stremio",
@@ -15,7 +15,7 @@
     "metrolist": {
       "repo": "mostafaalagamy/Metrolist",
       "host": "github",
-      "stars": 16512
+      "stars": 16536
     },
     "spotiflac": {
       "repo": "spotbye/SpotiFLAC",
@@ -25,12 +25,12 @@
     "spotube": {
       "repo": "KRTirtho/spotube",
       "host": "github",
-      "stars": 51478
+      "stars": 51481
     },
     "echo-music": {
       "repo": "EchoMusicApp/Echo-Music",
       "host": "github",
-      "stars": 3380
+      "stars": 3384
     },
     "jami": {
       "repo": "https://git.jami.net/savoirfairelinux/jami",
@@ -40,12 +40,12 @@
     "frappe-framework": {
       "repo": "frappe/frappe",
       "host": "github",
-      "stars": 11285
+      "stars": 11288
     },
     "erpnext": {
       "repo": "frappe/erpnext",
       "host": "github",
-      "stars": 42367
+      "stars": 42374
     },
     "forgejo": {
       "repo": "https://codeberg.org/forgejo/forgejo",
@@ -55,17 +55,17 @@
     "frappe-books": {
       "repo": "frappe/books",
       "host": "github",
-      "stars": 5019
+      "stars": 5020
     },
     "mihon": {
       "repo": "mihonapp/mihon",
       "host": "github",
-      "stars": 26433
+      "stars": 26450
     },
     "nuclear": {
       "repo": "nukeop/nuclear",
       "host": "github",
-      "stars": 19207
+      "stars": 19206
     },
     "aniyomi": {
       "repo": "aniyomiorg/aniyomi",
@@ -75,37 +75,37 @@
     "arr-suite": {
       "repo": "Sonarr/Sonarr",
       "host": "github",
-      "stars": 18128
+      "stars": 18132
     },
     "smarttube": {
       "repo": "yuliskov/SmartTube",
       "host": "github",
-      "stars": 37455
+      "stars": 37465
     },
     "freetube": {
       "repo": "FreeTubeApp/FreeTube",
       "host": "github",
-      "stars": 22775
+      "stars": 22779
     },
     "newpipe": {
       "repo": "TeamNewPipe/NewPipe",
       "host": "github",
-      "stars": 41552
+      "stars": 41561
     },
     "bitwarden": {
       "repo": "bitwarden/clients",
       "host": "github",
-      "stars": 14504
+      "stars": 14505
     },
     "ente-auth": {
       "repo": "ente/ente",
       "host": "github",
-      "stars": 31242
+      "stars": 31261
     },
     "pihole": {
       "repo": "pi-hole/pi-hole",
       "host": "github",
-      "stars": 62965
+      "stars": 62972
     },
     "tale": {
       "repo": "tale-project/tale",
@@ -120,57 +120,57 @@
     "immich": {
       "repo": "immich-app/immich",
       "host": "github",
-      "stars": 123546
+      "stars": 123606
     },
     "nextcloud": {
       "repo": "nextcloud/server",
       "host": "github",
-      "stars": 37989
+      "stars": 37998
     },
     "localsend": {
       "repo": "localsend/localsend",
       "host": "github",
-      "stars": 105549
+      "stars": 105622
     },
     "kde-connect": {
       "repo": "KDE/kdeconnect-kde",
       "host": "github",
-      "stars": 4287
+      "stars": 4290
     },
     "rustdesk": {
       "repo": "rustdesk/rustdesk",
       "host": "github",
-      "stars": 136912
+      "stars": 136988
     },
     "home-assistant": {
       "repo": "home-assistant/core",
       "host": "github",
-      "stars": 93106
+      "stars": 93117
     },
     "wled-hyperion": {
       "repo": "wled/WLED",
       "host": "github",
-      "stars": 19297
+      "stars": 19299
     },
     "simplelogin": {
       "repo": "simple-login/app",
       "host": "github",
-      "stars": 7215
+      "stars": 7217
     },
     "sunshine-moonlight": {
       "repo": "LizardByte/Sunshine",
       "host": "github",
-      "stars": 45236
+      "stars": 45251
     },
     "ente-photos": {
       "repo": "ente/ente",
       "host": "github",
-      "stars": 31242
+      "stars": 31261
     },
     "ente-locker": {
       "repo": "ente/ente",
       "host": "github",
-      "stars": 31242
+      "stars": 31261
     },
     "session": {
       "repo": "https://github.com/session-foundation",
@@ -180,12 +180,12 @@
     "librecuts": {
       "repo": "tharunbirla/librecuts",
       "host": "github",
-      "stars": 1296
+      "stars": 1300
     },
     "image-toolbox": {
       "repo": "T8RIN/ImageToolbox",
       "host": "github",
-      "stars": 16203
+      "stars": 16208
     },
     "pocket-paint": {
       "repo": "Catrobat/Paintroid",
@@ -200,17 +200,17 @@
     "mpv-android": {
       "repo": "mpv-android/mpv-android",
       "host": "github",
-      "stars": 3795
+      "stars": 3800
     },
     "namida": {
       "repo": "namidaco/namida",
       "host": "github",
-      "stars": 7213
+      "stars": 7214
     },
     "photoncamera": {
       "repo": "eszdman/PhotonCamera",
       "host": "github",
-      "stars": 1170
+      "stars": 1171
     },
     "motioncam": {
       "repo": "f0enix/motioncam",
@@ -225,7 +225,7 @@
     "seal": {
       "repo": "JunkFood02/Seal",
       "host": "github",
-      "stars": 31880
+      "stars": 31897
     },
     "readyou": {
       "repo": "ReadYouApp/ReadYou",
@@ -235,7 +235,7 @@
     "heliboard": {
       "repo": "HeliBorg/HeliBoard",
       "host": "github",
-      "stars": 6887
+      "stars": 6892
     },
     "kvaesitso": {
       "repo": "MM2-0/Kvaesitso",
@@ -245,7 +245,7 @@
     "obtainium": {
       "repo": "ImranR98/Obtainium",
       "host": "github",
-      "stars": 22949
+      "stars": 22960
     },
     "organic-maps": {
       "repo": "organicmaps/organicmaps",
@@ -255,77 +255,77 @@
     "antennapod": {
       "repo": "AntennaPod/AntennaPod",
       "host": "github",
-      "stars": 8481
+      "stars": 8482
     },
     "zen-browser": {
       "repo": "zen-browser/desktop",
       "host": "github",
-      "stars": 46500
+      "stars": 46517
     },
     "appflowy": {
       "repo": "AppFlowy-IO/AppFlowy",
       "host": "github",
-      "stars": 80775
+      "stars": 80790
     },
     "actual-budget": {
       "repo": "actualbudget/actual",
       "host": "github",
-      "stars": 30984
+      "stars": 30991
     },
     "audiobookshelf": {
       "repo": "advplyr/audiobookshelf",
       "host": "github",
-      "stars": 15413
+      "stars": 15417
     },
     "scrcpy": {
       "repo": "Genymobile/scrcpy",
       "host": "github",
-      "stars": 158841
+      "stars": 158872
     },
     "notesnook": {
       "repo": "streetwriters/notesnook",
       "host": "github",
-      "stars": 15105
+      "stars": 15108
     },
     "koreader": {
       "repo": "koreader/koreader",
       "host": "github",
-      "stars": 31967
+      "stars": 31973
     },
     "aegis-authenticator": {
       "repo": "beemdevelopment/Aegis",
       "host": "github",
-      "stars": 13894
+      "stars": 13898
     },
     "thunderbird": {
       "repo": "thunderbird/thunderbird-android",
       "host": "github",
-      "stars": 14441
+      "stars": 14439
     },
     "fairemail": {
       "repo": "M66B/FairEmail",
       "host": "github",
-      "stars": 4911
+      "stars": 4910
     },
     "simplex-chat": {
       "repo": "simplex-chat/simplex-chat",
       "host": "github",
-      "stars": 19943
+      "stars": 19945
     },
     "breezy-weather": {
       "repo": "breezy-weather/breezy-weather",
       "host": "github",
-      "stars": 12502
+      "stars": 12509
     },
     "material-files": {
       "repo": "zhanghai/MaterialFiles",
       "host": "github",
-      "stars": 9849
+      "stars": 9850
     },
     "termux": {
       "repo": "termux/termux-app",
       "host": "github",
-      "stars": 67634
+      "stars": 67659
     }
   }
 }
