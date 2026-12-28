@@ -339,7 +339,7 @@ test("category filter counts add up to the total", async ({ page }) => {
   await expect(page.locator(".filter-btn").nth(1)).toBeVisible();
   const counts = (await page.locator(".filter-btn .filter-count").allInnerTexts()).map(Number);
   const [total, ...perCategory] = counts;
-  expect(total).toBeGreaterThan(15);
+  expect(total).toBe(TOTAL_TOOLS);
   expect(perCategory.reduce((a, b) => a + b, 0)).toBe(total);
 });
 
