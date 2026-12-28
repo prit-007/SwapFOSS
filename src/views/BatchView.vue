@@ -5,7 +5,7 @@ import { useCatalogStore } from "@/stores/catalog";
 import { useDraftsStore } from "@/stores/drafts";
 import { useBatchStore, PIN } from "@/stores/batch";
 import { loadPosts } from "@/data/catalog";
-import { PRESETS, type PresetKey } from "@/export/presets";
+import { CARD_STYLES, PRESETS, type CardStyle, type PresetKey } from "@/export/presets";
 import { buildPostZip } from "@/export/post-zip";
 import {
   generateNarrative,
@@ -66,8 +66,35 @@ const presetOptions = Object.entries(PRESETS).map(([key, p]) => ({
   label: `${p.label} (${p.width}×${p.height})`,
 }));
 
+const styleOptions = Object.entries(CARD_STYLES).map(([key, s]) => ({
+  key: key as CardStyle,
+  label: s.label,
+}));
+
+type FormatFilter = "all" | "multi" | "deep" | "drafts";
+const searchQuery = ref("");
+const formatFilter = ref<FormatFilter>("all");
+
 const toolMap = computed(() => new Map(catalog.tools.map((t) => [t.id, t])));
 const postIds = computed(() => posts.value.map((p) => p.id));
+
+const filteredPosts = computed(() => {
+  const q = searchQuery.value.trim().toLowerCase();
+  return posts.value.filter((post) => {
+    if (formatFilter.value === "deep" && !isDeepDive(post)) return false;
+    if (formatFilter.value === "multi" && isDeepDive(post)) return false;
+    if (formatFilter.value === "drafts" && !draftIds.value.has(post.id)) return false;
+    if (!q) return true;
+    const tools = toolsFor(post);
+    return (
+      post.title.toLowerCase().includes(q) ||
+      post.intro.headline.toLowerCase().includes(q) ||
+      tools.some(
+        (t) => t.name.toLowerCase().includes(q) || t.insteadOf.toLowerCase().includes(q),
+      )
+    );
+  });
+});
 
 function toolsFor(post: Post): Tool[] {
   return post.tools.map((id) => toolMap.value.get(id)).filter((t): t is Tool => !!t);
@@ -136,6 +163,9 @@ function fillPins(value: string) {
 function onBulkPreset(key: PresetKey) {
   batch.setBulkPreset(key, postIds.value);
 }
+function onBulkStyle(style: CardStyle) {
+  batch.setBulkStyle(style, postIds.value);
+}
 function toggleBulkTheme() {
   batch.setBulkTheme(!batch.bulkTheme, postIds.value);
 }
@@ -161,6 +191,7 @@ async function download(postId: string) {
       categories: catalog.categories,
       presetKey: batch.presetFor(postId),
       lightTheme: batch.themeFor(postId),
+      cardStyle: batch.styleFor(postId),
       onProgress: (cur, tot, msg) => {
         progress[postId] = { active: true, pct: (cur / tot) * 100, label: `${msg} ${cur}/${tot}`, done: false };
       },
@@ -307,6 +338,39 @@ watch(
   </section>
 
   <main class="wrap" id="main" tabindex="-1">
+    <div v-if="loaded && posts.length" class="batch-filter-bar">
+      <div class="batch-search-wrap">
+        <AppIcon name="search-01" :size="14" class="batch-search-icon" />
+        <input
+          v-model="searchQuery"
+          type="search"
+          class="batch-search-input"
+          :placeholder="`Search ${posts.length} posts by title or app…`"
+          aria-label="Search posts"
+        />
+      </div>
+      <div class="batch-format-tabs" role="tablist" aria-label="Filter post format">
+        <button
+          v-for="tab in ([
+            { key: 'all', label: 'All' },
+            { key: 'multi', label: 'Multi-app' },
+            { key: 'deep', label: 'Deep dives' },
+            { key: 'drafts', label: 'Drafts' },
+          ] as const)"
+          :key="tab.key"
+          type="button"
+          role="tab"
+          :aria-selected="formatFilter === tab.key"
+          class="batch-format-tab"
+          :class="{ active: formatFilter === tab.key }"
+          @click="formatFilter = tab.key"
+        >
+          {{ tab.label }}
+        </button>
+      </div>
+      <span class="batch-filter-count">{{ filteredPosts.length }} / {{ posts.length }}</span>
+    </div>
+
     <div v-if="loaded && posts.length" class="batch-bulk-bar">
       <span class="batch-bulk-title">Apply to all posts</span>
       <select
@@ -316,6 +380,14 @@ watch(
         @change="onBulkPreset(($event.target as HTMLSelectElement).value as PresetKey)"
       >
         <option v-for="opt in presetOptions" :key="opt.key" :value="opt.key">{{ opt.label }}</option>
+      </select>
+      <select
+        class="batch-select batch-bulk-select"
+        aria-label="Card look for every post"
+        :value="batch.bulkStyle"
+        @change="onBulkStyle(($event.target as HTMLSelectElement).value as CardStyle)"
+      >
+        <option v-for="opt in styleOptions" :key="opt.key" :value="opt.key">Look: {{ opt.label }}</option>
       </select>
       <button
         class="batch-theme-toggle"
@@ -346,12 +418,19 @@ watch(
           <AppIcon name="add-01" :size="14" /> Create a post
         </RouterLink>
       </div>
+      <div v-else-if="!filteredPosts.length" class="empty-state">
+        <p class="empty-state-title">No matching posts</p>
+        <p class="empty-state-sub">Try clearing the search query or switching format filters.</p>
+        <button type="button" class="filter-btn" style="--pill-color: var(--text-muted)" @click="searchQuery = ''; formatFilter = 'all'">
+          Clear filters
+        </button>
+      </div>
       <div v-else class="posts-grid">
       <div
-        v-for="(post, i) in posts"
+        v-for="(post, i) in filteredPosts"
         :key="post.id"
         :id="`batch-card-${post.id}`"
-        class="batch-post-card relative overflow-hidden rounded-2xl border border-white/[0.07] bg-gradient-to-b from-white/[0.05] to-white/[0.02] shadow-lg shadow-black/20 transition duration-300 hover:-translate-y-0.5 hover:border-white/[0.14] hover:shadow-xl hover:shadow-black/30"
+        class="batch-post-card relative overflow-hidden rounded-xl border border-white/[0.09] bg-[#13151A] transition duration-200 hover:-translate-y-0.5 hover:border-white/[0.18]"
         :class="{ 'batch-post-deep': isDeepDive(post) }"
         :style="{ '--card-index': i, '--card-accent': primaryCatColor(post) }"
       >
@@ -370,7 +449,8 @@ watch(
                   type: 'intro',
                   from: 'batch',
                   preset: batch.presetFor(post.id),
-                  theme: batch.themeFor(post.id) ? 'light' : 'dark'
+                  theme: batch.themeFor(post.id) ? 'light' : 'dark',
+                  style: batch.styleFor(post.id)
                 },
                 hash: `#batch-card-${post.id}`
               }"
@@ -438,6 +518,17 @@ watch(
             </select>
           </div>
           <div class="batch-control-row">
+            <label class="batch-label">Look</label>
+            <select
+              class="batch-select batch-style-select"
+              aria-label="Card look"
+              :value="batch.styleFor(post.id)"
+              @change="batch.setStyle(post.id, ($event.target as HTMLSelectElement).value as CardStyle)"
+            >
+              <option v-for="opt in styleOptions" :key="opt.key" :value="opt.key">{{ opt.label }}</option>
+            </select>
+          </div>
+          <div class="batch-control-row">
             <label class="batch-label">Theme</label>
             <button
               class="batch-theme-toggle"
@@ -465,7 +556,15 @@ watch(
               placeholder="Enter PIN"
             />
           </div>
-          <button class="batch-download-btn" :disabled="progress[post.id]?.active" @click="download(post.id)">
+          <button
+            class="batch-download-btn"
+            :class="{
+              'is-building': progress[post.id]?.active && !progress[post.id]?.done,
+              'is-done': progress[post.id]?.done,
+            }"
+            :disabled="progress[post.id]?.active"
+            @click="download(post.id)"
+          >
             <span v-show="!progress[post.id]?.active" class="batch-download-text">
               <AppIcon name="download-01" /> Download ZIP
             </span>
@@ -477,9 +576,24 @@ watch(
                 aria-valuemin="0"
                 aria-valuemax="100"
               >
-                <span class="batch-progress-fill" :style="{ width: `${progress[post.id]?.pct || 0}%` }"></span>
+                <span
+                  class="batch-progress-fill"
+                  :style="{ transform: `scaleX(${(progress[post.id]?.pct || 0) / 100})` }"
+                ></span>
               </span>
               <span class="batch-progress-label" role="status" aria-live="polite">
+                <AppIcon
+                  v-if="progress[post.id]?.done"
+                  name="tick-04"
+                  :size="14"
+                  class="dl-check-pop"
+                />
+                <AppIcon
+                  v-else
+                  name="refresh-01"
+                  :size="13"
+                  class="dl-spin"
+                />
                 {{ progress[post.id]?.label }}
               </span>
             </span>

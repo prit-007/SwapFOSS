@@ -13,6 +13,15 @@ export const PRESETS = {
 export type PresetKey = keyof typeof PRESETS;
 export const DEFAULT_PRESET: PresetKey = "linkedin";
 
+export type CardStyle = "editorial" | "terminal" | "bold";
+export const DEFAULT_CARD_STYLE: CardStyle = "editorial";
+
+export const CARD_STYLES: Record<CardStyle, { label: string; tagline: string }> = {
+  editorial: { label: "Editorial", tagline: "Field-guide zine & crisp hairlines" },
+  terminal: { label: "Terminal", tagline: "Developer console & monospace specs" },
+  bold: { label: "Bold", tagline: "High-contrast Swiss poster" },
+};
+
 export interface TypeScale {
   h1: number;
   sub: number;

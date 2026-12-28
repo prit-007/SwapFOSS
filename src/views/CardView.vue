@@ -2,7 +2,7 @@
 import { computed, onMounted, ref, watch } from "vue";
 import { RouterLink, useRoute } from "vue-router";
 import { useCatalogStore } from "@/stores/catalog";
-import { PRESETS } from "@/export/presets";
+import { CARD_STYLES, PRESETS, type CardStyle } from "@/export/presets";
 import { toolCardHTML } from "@/export/cards";
 import { capturePng } from "@/export/capture";
 import { downloadBlob } from "@/export/render";
@@ -28,6 +28,8 @@ const { stage, frameStyle, stageStyle } = usePreviewScale();
 const busy = ref(false);
 const statusKey = ref<StatusKey>("idle");
 const status = computed(() => STATUS[statusKey.value]);
+const cardStyle = ref<CardStyle>("editorial");
+const lightTheme = ref(false);
 
 const toolId = computed(() => (route.query.tool as string) || "");
 const tool = computed(() => catalog.tools.find((t) => t.id === toolId.value) || null);
@@ -37,7 +39,9 @@ const cat = computed(() =>
     : null,
 );
 const html = computed(() =>
-  tool.value && cat.value ? toolCardHTML(tool.value, cat.value, PRESETS.linkedin, false) : "",
+  tool.value && cat.value
+    ? toolCardHTML(tool.value, cat.value, PRESETS.linkedin, lightTheme.value, undefined, cardStyle.value)
+    : "",
 );
 
 onMounted(() => {
@@ -81,8 +85,33 @@ async function download() {
 <template>
   <div id="toolbar">
     <RouterLink id="toolbar-back" to="/"><AppIcon name="arrow-left-01" /> Home</RouterLink>
-    <button id="download-btn" :disabled="busy || !html" @click="download">
-      <AppIcon :name="status.icon" /> {{ status.label }}
+    <select v-model="cardStyle" class="card-tb-select" aria-label="Card look">
+      <option v-for="(s, key) in CARD_STYLES" :key="key" :value="key">Look: {{ s.label }}</option>
+    </select>
+    <button
+      type="button"
+      class="card-tb-theme"
+      :class="{ active: lightTheme }"
+      :aria-pressed="lightTheme"
+      @click="lightTheme = !lightTheme"
+    >
+      <AppIcon :name="lightTheme ? 'moon-01' : 'sun-01'" :size="15" />
+      <span>{{ lightTheme ? "Light" : "Dark" }}</span>
+    </button>
+    <button
+      id="download-btn"
+      :class="`dl-state-${statusKey}`"
+      :disabled="busy || !html"
+      @click="download"
+    >
+      <AppIcon
+        :name="status.icon"
+        :class="{
+          'dl-spin': statusKey === 'rendering',
+          'dl-check-pop': statusKey === 'saved',
+        }"
+      />
+      {{ status.label }}
     </button>
     <span class="hint">1080×1350 — ready for LinkedIn or Instagram</span>
   </div>

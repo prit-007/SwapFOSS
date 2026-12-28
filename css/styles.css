@@ -4904,3 +4904,220 @@ svg.ico {
   border-color: rgba(52, 211, 153, 0.45);
   color: #34d399;
 }
+
+
+/* ---------- Posts Page Filter Bar & Controls ---------- */
+.batch-filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  margin-bottom: 14px;
+  background: #13151a;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.batch-search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+}
+
+.batch-search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-faint);
+  pointer-events: none;
+}
+
+.batch-search-input {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 13px;
+  padding: 8px 12px 8px 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #0b0c0e;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.batch-search-input:focus {
+  border-color: var(--border-strong);
+}
+
+.batch-format-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.batch-format-tab {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.batch-format-tab:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.batch-format-tab:active {
+  transform: scale(0.96);
+}
+
+.batch-format-tab.active {
+  background: var(--text);
+  color: #0b0c0e;
+  border-color: var(--text);
+}
+
+.batch-filter-count {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-faint);
+  margin-left: auto;
+}
+
+.card-tb-select,
+.card-tb-theme {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: #13151a;
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-tb-theme.active {
+  background: var(--text);
+  color: #0b0c0e;
+  border-color: var(--text);
+}
+
+/* ---------- 60fps Download Animations ---------- */
+.batch-download-btn,
+#slide-download,
+#download-btn {
+  position: relative;
+  overflow: visible;
+  transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.batch-download-btn:active:not(:disabled),
+#slide-download:active:not(:disabled),
+#download-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.batch-progress-bar {
+  overflow: hidden;
+}
+
+.batch-progress-fill {
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+.batch-download-btn.is-done,
+#slide-download.dl-state-saved,
+#download-btn.dl-state-saved {
+  background: #34d399 !important;
+  color: #0b0c0e !important;
+  border-color: #34d399 !important;
+  animation: dlSuccessPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.batch-download-btn.is-done::after,
+#slide-download.dl-state-saved::after,
+#download-btn.dl-state-saved::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid #34d399;
+  pointer-events: none;
+  animation: dlRingBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+#slide-download.dl-state-failed,
+#download-btn.dl-state-failed {
+  background: rgba(255, 90, 95, 0.18) !important;
+  color: #ff8a8e !important;
+  border-color: rgba(255, 90, 95, 0.5) !important;
+  animation: dlShake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.dl-spin {
+  animation: dlSpin 0.9s linear infinite;
+}
+
+.dl-check-pop {
+  animation: dlCheckPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes dlSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dlCheckPop {
+  0% { transform: scale(0.4); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes dlSuccessPop {
+  0% { transform: scale(0.95); }
+  55% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+@keyframes dlRingBurst {
+  0% { transform: scale(0.96); opacity: 0.75; }
+  100% { transform: scale(1.14); opacity: 0; }
+}
+
+@keyframes dlShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-spin,
+  .dl-check-pop,
+  .batch-download-btn.is-done,
+  #slide-download.dl-state-saved,
+  #download-btn.dl-state-saved,
+  .batch-download-btn.is-done::after,
+  #slide-download.dl-state-saved::after,
+  #download-btn.dl-state-saved::after,
+  #slide-download.dl-state-failed,
+  #download-btn.dl-state-failed {
+    animation: none !important;
+  }
+}

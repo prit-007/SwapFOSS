@@ -4,7 +4,7 @@ import { RouterLink, useRoute, useRouter } from "vue-router";
 import { useCatalogStore } from "@/stores/catalog";
 import { useBatchStore } from "@/stores/batch";
 import { loadPost } from "@/data/catalog";
-import { PRESETS, type PresetKey } from "@/export/presets";
+import { CARD_STYLES, PRESETS, type CardStyle, type PresetKey } from "@/export/presets";
 import { introCardHTML, outroCardHTML, toolCardHTML } from "@/export/cards";
 import {
   DEEP_PARTS,
@@ -59,6 +59,13 @@ const isLight = computed<boolean>(() => {
   return false;
 });
 
+const cardStyle = computed<CardStyle>(() => {
+  const s = route.query.style as string;
+  if (s && s in CARD_STYLES) return s as CardStyle;
+  if (postId.value) return batch.styleFor(postId.value);
+  return "editorial";
+});
+
 const currentPreset = computed(() => PRESETS[presetKey.value] ?? PRESETS.linkedin);
 
 const { stage, frameStyle, stageStyle } = usePreviewScale(
@@ -102,12 +109,13 @@ const html = computed(() => {
   const preset = currentPreset.value;
   const total = slides.value.length;
   const light = isLight.value;
+  const style = cardStyle.value;
 
   if (type.value === "intro") {
-    return introCardHTML(post.value, preset, light, total, postTools.value);
+    return introCardHTML(post.value, preset, light, total, postTools.value, style);
   }
   if (type.value === "outro") {
-    return outroCardHTML(post.value, preset, light, total);
+    return outroCardHTML(post.value, preset, light, total, style);
   }
   if (type.value === "deep") {
     const index = slides.value.findIndex((s) => s.type === "deep" && s.part === part.value) + 1;
@@ -117,11 +125,12 @@ const html = computed(() => {
           total,
           preset,
           light,
+          cardStyle: style,
         })
       : "";
   }
   return tool.value && cat.value
-    ? toolCardHTML(tool.value, cat.value, preset, light, { index: idx.value + 1, total })
+    ? toolCardHTML(tool.value, cat.value, preset, light, { index: idx.value + 1, total }, style)
     : "";
 });
 
@@ -141,6 +150,7 @@ function slideQuery(s: PostSlide) {
   const query: Record<string, string> = { post: postId.value, type: s.type };
   if (presetKey.value !== "linkedin") query.preset = presetKey.value;
   if (isLight.value) query.theme = "light";
+  if (cardStyle.value !== "editorial") query.style = cardStyle.value;
   if (route.query.from) query.from = route.query.from as string;
   if (s.type === "tool") query.tool = s.tool;
   if (s.type === "deep") query.part = s.part;
@@ -153,6 +163,12 @@ function go(s: PostSlide) {
 function onPresetChange(newKey: PresetKey) {
   if (postId.value) batch.setPreset(postId.value, newKey);
   const query = { ...route.query, preset: newKey };
+  router.replace({ query });
+}
+
+function onStyleChange(newStyle: CardStyle) {
+  if (postId.value) batch.setStyle(postId.value, newStyle);
+  const query = { ...route.query, style: newStyle };
   router.replace({ query });
 }
 
@@ -303,6 +319,16 @@ async function download() {
             {{ p.label }} ({{ p.width }}×{{ p.height }})
           </option>
         </select>
+        <select
+          class="slide-tb-select"
+          :value="cardStyle"
+          aria-label="Card look"
+          @change="onStyleChange(($event.target as HTMLSelectElement).value as CardStyle)"
+        >
+          <option v-for="(s, key) in CARD_STYLES" :key="key" :value="key">
+            Look: {{ s.label }}
+          </option>
+        </select>
         <button
           class="slide-tb-theme"
           type="button"
@@ -315,8 +341,20 @@ async function download() {
         </button>
       </div>
       <span class="slide-counter">{{ idx >= 0 ? idx + 1 : 1 }} / {{ slides.length }}</span>
-      <button id="slide-download" :disabled="busy || !html" @click="download">
-        <AppIcon :name="status.icon" /> {{ status.label }}
+      <button
+        id="slide-download"
+        :class="`dl-state-${statusKey}`"
+        :disabled="busy || !html"
+        @click="download"
+      >
+        <AppIcon
+          :name="status.icon"
+          :class="{
+            'dl-spin': statusKey === 'rendering',
+            'dl-check-pop': statusKey === 'saved',
+          }"
+        />
+        {{ status.label }}
       </button>
     </div>
   </div>

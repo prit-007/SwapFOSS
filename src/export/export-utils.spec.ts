@@ -138,3 +138,41 @@ describe("generateCaption and narrative generators", () => {
     expect(instagram).toContain("• Jellyfin (swaps Plex / Netflix)");
   });
 });
+
+import { introCardHTML, toolCardHTML, outroCardHTML } from "./cards";
+
+describe("customized card styles", () => {
+  const sampleTool = {
+    id: "jellyfin",
+    name: "Jellyfin",
+    category: "media",
+    insteadOf: "Plex",
+    hook: "Your own streaming server",
+    setup: "Docker",
+    difficulty: "medium" as const,
+    link: "https://jellyfin.org",
+    repo: "https://github.com/jellyfin/jellyfin",
+    tags: ["self-hosted"],
+  };
+  const samplePost = {
+    id: "post-001",
+    title: "Media Swaps",
+    intro: { eyebrow: "Part 1", headline: "Own your media", subhead: "No subscriptions" },
+    tools: ["jellyfin"],
+    outro: { headline: "Switch today", subhead: "Your files, your server" },
+  };
+  const cat = { label: "Media", color: "#FF5A5F" };
+
+  it("renders distinct editorial, terminal, and bold card looks without AI-slop watermarks", () => {
+    const editorial = introCardHTML(samplePost, { width: 1080, height: 1350, label: "LinkedIn" }, false, 3, [sampleTool], "editorial");
+    expect(editorial).toContain('data-card-style="editorial"');
+    expect(editorial).not.toContain("-webkit-text-stroke");
+
+    const terminal = toolCardHTML(sampleTool, cat, { width: 1080, height: 1350, label: "LinkedIn" }, false, { index: 2, total: 3 }, "terminal");
+    expect(terminal).toContain('data-card-style="terminal"');
+    expect(terminal).toContain("$ swap --from");
+
+    const bold = outroCardHTML(samplePost, { width: 1080, height: 1350, label: "LinkedIn" }, false, 3, "bold");
+    expect(bold).toContain('data-card-style="bold"');
+  });
+});
