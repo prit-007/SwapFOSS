@@ -130,7 +130,7 @@ onMounted(() => {
 
       <div class="stack-browse-cta">
         <RouterLink to="/" class="filter-btn" style="--pill-color: var(--text)">
-          <AppIcon name="grid-view" :size="14" /> Browse all {{ catalog.tools.length || 65 }} tools
+          <AppIcon name="grid-view" :size="14" /> Browse all {{ catalog.tools.length ? `${catalog.tools.length} ` : "" }}tools
         </RouterLink>
       </div>
     </div>

@@ -1,4 +1,11 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { test, expect, type Page } from "@playwright/test";
+
+const manifest = JSON.parse(
+  readFileSync(resolve(process.cwd(), "public/data/manifest.json"), "utf8"),
+) as { tools: string[] };
+const TOTAL_TOOLS = manifest.tools.length;
 
 function collectErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -33,9 +40,9 @@ test("infinite scroll loads more tools when scrolling near bottom", async ({ pag
       },
       { timeout: 15_000 },
     )
-    .toBe(65);
+    .toBe(TOTAL_TOOLS);
   await expect(page.locator(".load-more-end")).toBeVisible();
-  await expect(page.locator(".load-more-end")).toContainText("You've explored all 65 tools");
+  await expect(page.locator(".load-more-end")).toContainText(`You've explored all ${TOTAL_TOOLS} tools`);
 });
 
 test("clicking search clear button clears the search query", async ({ page }) => {
