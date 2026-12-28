@@ -21,25 +21,29 @@ function shareText() {
   return `Check out ${props.tool.name} — a free, open-source alternative to ${props.tool.insteadOf}`;
 }
 
+function openBlank(url: string) {
+  const win = window.open(url, "_blank", "noopener");
+  // Belt-and-suspenders: sever opener so the new page cannot navigate
+  // or read the originating page (reverse tabnabbing).
+  if (win) win.opener = null;
+}
+
 async function act(platform: string) {
   const url = shareUrl();
   const text = shareText();
   if (platform === "whatsapp") {
-    window.open(`https://wa.me/?text=${encodeURIComponent(text + "\n" + url)}`, "_blank");
+    openBlank(`https://wa.me/?text=${encodeURIComponent(text + "\n" + url)}`);
   } else if (platform === "twitter") {
-    window.open(
+    openBlank(
       `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
-      "_blank",
     );
   } else if (platform === "linkedin") {
-    window.open(
+    openBlank(
       `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`,
-      "_blank",
     );
   } else if (platform === "email") {
-    window.open(
+    openBlank(
       `mailto:?subject=${encodeURIComponent(`FOSS Swap: ${props.tool.name}`)}&body=${encodeURIComponent(text + "\n\n" + url)}`,
-      "_blank",
     );
   } else if (platform === "copy") {
     await navigator.clipboard.writeText(text + "\n" + url);

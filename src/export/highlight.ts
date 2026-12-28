@@ -1,4 +1,5 @@
 import type { Highlight } from "@/types";
+import { escapeCssString, escapeHtml } from "@/utils/escapeHtml";
 
 /** The red→gold / blue→purple text gradient used for highlighted words. */
 export function gradientStyle(c1: string, c2: string): string {
@@ -18,10 +19,10 @@ export function highlightHtml(
 ): string {
   const grad = gradientStyle(c1, c2);
   if (hl && hl.word && text.includes(hl.word)) {
-    const style = hl.color ? `color:${hl.color};-webkit-text-fill-color:${hl.color};` : grad;
-    return text.replace(hl.word, (m) => `<span style="${style}">${m}</span>`);
+    const style = hl.color ? `color:${escapeCssString(hl.color)};-webkit-text-fill-color:${escapeCssString(hl.color)};` : grad;
+    return text.replace(hl.word, (m) => `<span style="${style}">${escapeHtml(m)}</span>`);
   }
   const i = text.lastIndexOf(" ");
-  if (i < 0) return text;
-  return `${text.slice(0, i)} <span style="${grad}">${text.slice(i + 1)}</span>`;
+  if (i < 0) return escapeHtml(text);
+  return `${escapeHtml(text.slice(0, i))} <span style="${grad}">${escapeHtml(text.slice(i + 1))}</span>`;
 }

@@ -2,6 +2,7 @@ import type { Category, Post, Tool } from "@/types";
 import { typeScale, type Preset } from "./presets";
 import { iconSvg } from "./icon";
 import { formatStars } from "@/utils/formatStars";
+import { escapeHtml } from "@/utils/escapeHtml";
 
 const NOISE_URI =
   "data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27300%27%20height=%27300%27%3E%3Cfilter%20id=%27n%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%270.85%27%20numOctaves=%274%27%20stitchTiles=%27stitch%27/%3E%3CfeColorMatrix%20type=%27saturate%27%20values=%270%27/%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url(%23n)%27/%3E%3C/svg%3E";
@@ -57,10 +58,10 @@ export function introCardHTML(
       ? `<div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px;">${post.intro.pills
           .map(
             (p) =>
-              `<span style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:16px;color:${pillText};background:${pillBg};border:1px solid ${pillBorder};padding:9px 18px;border-radius:999px;white-space:nowrap;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);">${iconSvg("tick-04", { size: 17, color: pillText })}${p}</span>`,
+              `<span style="display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:16px;color:${pillText};background:${pillBg};border:1px solid ${pillBorder};padding:9px 18px;border-radius:999px;white-space:nowrap;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);">${iconSvg("tick-04", { size: 17, color: pillText })}${escapeHtml(p)}</span>`,
           )
           .join("")}</div>`
-      : `<p style="font-family:var(--font-body);font-size:${s.sub}px;color:${muted};max-width:34ch;margin:0;line-height:1.5;">${post.intro.subhead}</p>`;
+      : `<p style="font-family:var(--font-body);font-size:${s.sub}px;color:${muted};max-width:34ch;margin:0;line-height:1.5;">${escapeHtml(post.intro.subhead)}</p>`;
   const icons = (tools || [])
     .slice(0, 4)
     .map((t, i) => {
@@ -213,16 +214,16 @@ export function toolCardHTML(
       <div style="position:absolute;inset:0;background:url('${NOISE_URI}');opacity:${lightTheme ? 0.06 : 0.12};mix-blend-mode:overlay;pointer-events:none;z-index:1;"></div>
       <div class="export-top" style="position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;">
         <div style="display:flex;align-items:center;gap:18px;">
-          ${hasLogo ? `<img class="export-logo" src="${tool.logo}" alt="${tool.name} logo" style="box-shadow:0 8px 24px rgba(0,0,0,0.25);border:1px solid ${border};" />` : ""}
+          ${hasLogo ? `<img class="export-logo" src="${tool.logo}" alt="${escapeHtml(tool.name)} logo" style="box-shadow:0 8px 24px rgba(0,0,0,0.25);border:1px solid ${border};" />` : ""}
           <div class="export-top-text">
-            <span class="tool-name" style="color:${cat.color}">${tool.name}</span>
-            <span class="swap-line" style="color:${muted}"><span class="strike" style="color:${faint}">${tool.insteadOf}</span> ${iconSvg("arrow-right-01", { size: 17, color: muted })} ${tool.name}</span>
+            <span class="tool-name" style="color:${cat.color}">${escapeHtml(tool.name)}</span>
+            <span class="swap-line" style="color:${muted}"><span class="strike" style="color:${faint}">${escapeHtml(tool.insteadOf)}</span> ${iconSvg("arrow-right-01", { size: 17, color: muted })} ${escapeHtml(tool.name)}</span>
           </div>
         </div>
         <div class="export-top-badges" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
           ${starsBadgeHTML}
           ${tagBadgeHTML}
-          <span class="tag" style="white-space:nowrap;background:${cat.color}18;border:1px solid ${cat.color}45;color:${lightTheme ? cat.color : '#fff'};font-weight:600;font-size:13px;padding:5px 14px;border-radius:999px;">${cat.label}</span>
+          <span class="tag" style="white-space:nowrap;background:${cat.color}18;border:1px solid ${cat.color}45;color:${lightTheme ? cat.color : '#fff'};font-weight:600;font-size:13px;padding:5px 14px;border-radius:999px;">${escapeHtml(cat.label)}</span>
           ${slideCounterHTML}
         </div>
       </div>
@@ -231,11 +232,11 @@ export function toolCardHTML(
           <span style="background:${chromeDot}"></span><span style="background:${chromeDot}"></span><span style="background:${chromeDot}"></span>
         </div>
         <div class="screenshot-area ${hasScreenshot ? "" : "no-screenshot"}" style="background:${screenshotBg};overflow:hidden;">
-          ${hasScreenshot ? `<img src="${tool.screenshot}" alt="${tool.name} screenshot" style="width:100%;height:100%;object-fit:cover;object-position:top left;display:block;" />` : tool.name}
+          ${hasScreenshot ? `<img src="${tool.screenshot}" alt="${escapeHtml(tool.name)} screenshot" style="width:100%;height:100%;object-fit:cover;object-position:top left;display:block;" />` : escapeHtml(tool.name)}
         </div>
       </div>
       <div class="export-bottom" style="position:relative;z-index:2;margin-top:28px;">
-        <p class="export-hook" style="color:${text}">${tool.hook}</p>
+        <p class="export-hook" style="color:${text}">${escapeHtml(tool.hook)}</p>
         ${
           hasFeatures
             ? `
@@ -243,7 +244,7 @@ export function toolCardHTML(
           ${tool
             .features!.map(
               (f) =>
-                `<span class="export-feature-pill" style="white-space:nowrap;flex-shrink:0;background:${pillBg};border:1px solid ${borderStrong};color:${lightTheme ? text : "#F5F3ED"};font-weight:500;padding:6px 14px;border-radius:9999px;font-size:13px;">${f}</span>`,
+                `<span class="export-feature-pill" style="white-space:nowrap;flex-shrink:0;background:${pillBg};border:1px solid ${borderStrong};color:${lightTheme ? text : "#F5F3ED"};font-weight:500;padding:6px 14px;border-radius:9999px;font-size:13px;">${escapeHtml(f)}</span>`,
             )
             .join("")}
         </div>
@@ -256,14 +257,14 @@ export function toolCardHTML(
         <div class="export-setup">
           <span class="export-setup-label" style="color:${muted}">How to use:</span>
           <ol style="color:${setupColor};font-size:17px;line-height:1.7;">
-            ${tool.setupSteps!.map((s) => `<li>${s}</li>`).join("")}
+            ${tool.setupSteps!.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}
           </ol>
         </div>
         `
             : ""
         }
         <div class="export-footer" style="border-color:${border};margin-top:14px;padding-top:14px;">
-          <span class="meta" style="color:${lightTheme ? "rgba(0,0,0,0.6)" : "rgba(255,255,255,0.7)"};">${tool.link.replace(/^https?:\/\//, "")}</span>
+          <span class="meta" style="color:${lightTheme ? "rgba(0,0,0,0.6)" : "rgba(255,255,255,0.7)"};">${escapeHtml(tool.link.replace(/^https?:\/\//, ""))}</span>
           <span class="meta" style="color:${lightTheme ? "rgba(0,0,0,0.6)" : "rgba(255,255,255,0.7)"};display:inline-flex;align-items:center;gap:6px;"><span style="width:7px;height:7px;border-radius:50%;background:${cat.color};"></span>SwapFOSS</span>
         </div>
       </div>

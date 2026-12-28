@@ -1,6 +1,7 @@
 import type { Category, Post, Tool } from "@/types";
 import { type Preset, PRESETS } from "./presets";
 import { iconSvg } from "./icon";
+import { escapeHtml } from "@/utils/escapeHtml";
 
 /** The fixed body slides of a deep-dive carousel (between intro and outro). */
 export const DEEP_PARTS = ["hero", "features", "benefits", "setup"] as const;
@@ -64,17 +65,17 @@ function deepBodyHTML(part: DeepPart, tool: Tool): string {
     const isPortrait = tool.screenshotType === "portrait";
     return `
       <div class="deep-hero-head">
-        ${hasLogo ? `<img class="deep-hero-logo" src="${tool.logo}" alt="${name} logo" />` : ""}
+        ${hasLogo ? `<img class="deep-hero-logo" src="${tool.logo}" alt="${escapeHtml(name)} logo" />` : ""}
         <div class="deep-hero-text">
-          <span class="deep-hero-name">${name}</span>
-          <span class="deep-hero-swap"><span class="strike">${tool.insteadOf}</span> ${iconSvg("arrow-right-01", { size: 16 })} ${name}</span>
+          <span class="deep-hero-name">${escapeHtml(name)}</span>
+          <span class="deep-hero-swap"><span class="strike">${escapeHtml(tool.insteadOf)}</span> ${iconSvg("arrow-right-01", { size: 16 })} ${escapeHtml(name)}</span>
         </div>
       </div>
-      <p class="deep-hero-hook">${tool.hook}</p>
+      <p class="deep-hero-hook">${escapeHtml(tool.hook)}</p>
       <div class="device-frame ${isPortrait ? "portrait" : "landscape"}">
         <div class="chrome-bar"><span></span><span></span><span></span></div>
         <div class="screenshot-area ${hasScreenshot ? "" : "no-screenshot"}">
-          ${hasScreenshot ? `<img src="${tool.screenshot}" alt="${name} screenshot" />` : name}
+          ${hasScreenshot ? `<img src="${tool.screenshot}" alt="${escapeHtml(name)} screenshot" />` : escapeHtml(name)}
         </div>
       </div>
     `;
@@ -84,11 +85,11 @@ function deepBodyHTML(part: DeepPart, tool: Tool): string {
     const pills = tool.features?.length ? tool.features : [];
     return `
       <div class="deep-body">
-        <h2 class="deep-title">Everything ${name} does</h2>
+        <h2 class="deep-title">Everything ${escapeHtml(name)} does</h2>
         <ul class="deep-list">
-          ${bullets.map((b) => `<li><span class="deep-mark">${iconSvg("tick-04", { size: 22, stroke: 2 })}</span><span>${b}</span></li>`).join("")}
+          ${bullets.map((b) => `<li><span class="deep-mark">${iconSvg("tick-04", { size: 22, stroke: 2 })}</span><span>${escapeHtml(b)}</span></li>`).join("")}
         </ul>
-        ${pills.length ? `<div class="deep-pills">${pills.map((f) => `<span class="deep-pill">${f}</span>`).join("")}</div>` : ""}
+        ${pills.length ? `<div class="deep-pills">${pills.map((f) => `<span class="deep-pill">${escapeHtml(f)}</span>`).join("")}</div>` : ""}
       </div>
     `;
   }
@@ -96,10 +97,10 @@ function deepBodyHTML(part: DeepPart, tool: Tool): string {
     const benefits = tool.benefits?.length ? tool.benefits : tool.bullets?.length ? tool.bullets : [tool.hook];
     return `
       <div class="deep-body">
-        <h2 class="deep-title">Why ${name} is worth it</h2>
+        <h2 class="deep-title">Why ${escapeHtml(name)} is worth it</h2>
         <ul class="deep-list deep-benefits">
           ${benefits
-            .map((b, i) => `<li><span class="deep-num">${String(i + 1).padStart(2, "0")}</span><span>${b}</span></li>`)
+            .map((b, i) => `<li><span class="deep-num">${String(i + 1).padStart(2, "0")}</span><span>${escapeHtml(b)}</span></li>`)
             .join("")}
         </ul>
       </div>
@@ -108,17 +109,17 @@ function deepBodyHTML(part: DeepPart, tool: Tool): string {
   const steps = tool.setupSteps?.length
     ? tool.setupSteps
     : [
-        `Follow the install guide at ${host(tool.link)}`,
-        `${tool.setup} — ${DIFFICULTY_LABEL[tool.difficulty] || "setup"}`,
+        `Follow the install guide at ${escapeHtml(host(tool.link))}`,
+        `${escapeHtml(tool.setup)} — ${DIFFICULTY_LABEL[tool.difficulty] || "setup"}`,
       ];
   return `
     <div class="deep-body">
-      <h2 class="deep-title">Set up ${name} in ${steps.length} steps</h2>
+      <h2 class="deep-title">Set up ${escapeHtml(name)} in ${steps.length} steps</h2>
       <ul class="deep-list deep-steps">
-        ${steps.map((s, i) => `<li><span class="deep-num">${i + 1}</span><span>${s}</span></li>`).join("")}
+        ${steps.map((s, i) => `<li><span class="deep-num">${i + 1}</span><span>${escapeHtml(s)}</span></li>`).join("")}
       </ul>
       <div class="deep-meta">
-        <span class="deep-pill">${tool.setup}</span>
+        <span class="deep-pill">${escapeHtml(tool.setup)}</span>
         ${DIFFICULTY_LABEL[tool.difficulty] ? `<span class="deep-pill">${DIFFICULTY_LABEL[tool.difficulty]}</span>` : ""}
       </div>
     </div>
@@ -166,7 +167,7 @@ export function deepCardHTML(
         ${deepBodyHTML(part, tool)}
       </div>
       <div class="export-footer" style="position:relative;z-index:2;">
-        <span class="meta">${host(tool.link)}</span>
+        <span class="meta">${escapeHtml(host(tool.link))}</span>
         <span class="meta" style="display:inline-flex;align-items:center;gap:6px;"><span style="width:7px;height:7px;border-radius:50%;background:${catColor};"></span>SwapFOSS</span>
       </div>
     </div>

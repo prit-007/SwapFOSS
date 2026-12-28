@@ -1,8 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { RouterLink } from "vue-router";
 import AppIcon from "@/components/common/AppIcon.vue";
+import { useStackStore } from "@/stores/stack";
+import { useToast } from "@/composables/useToast";
 import { formatStars } from "@/utils/formatStars";
 import { PRIMARY_TAG_MAP } from "@/data/tags";
+import { safeHref } from "@/utils/safeUrl";
 import type { Category, Difficulty, Tool } from "@/types";
 
 const props = defineProps<{
@@ -19,6 +23,18 @@ const emit = defineEmits<{
 
 const setupOpen = ref(false);
 const detailsOpen = ref(false);
+const stack = useStackStore();
+const toast = useToast();
+const inStack = computed(() => stack.has(props.tool.id));
+const safeLink = computed(() => safeHref(props.tool.link));
+
+function toggleStack() {
+  const added = stack.toggle(props.tool.id);
+  toast.show(
+    added ? `${props.tool.name} added to My Stack` : `${props.tool.name} removed from My Stack`,
+    { icon: added ? "tick-04" : "delete-02" },
+  );
+}
 
 const isList = computed(() => props.variant === "list");
 const hasScreenshot = computed(() => !!props.tool.screenshot);
@@ -52,17 +68,12 @@ function onPreviewKey(e: KeyboardEvent) {
 
 <template>
   <article
-    class="swap-card group relative flex flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-gradient-to-b from-white/[0.06] to-white/[0.02] p-4 shadow-lg shadow-black/20 backdrop-blur-xl transition duration-300 ease-out will-change-transform hover:-translate-y-1.5 hover:border-white/[0.15] hover:from-white/[0.09] hover:to-white/[0.04] hover:shadow-2xl hover:shadow-black/50"
+    class="swap-card group relative flex flex-col overflow-hidden rounded-xl border border-white/[0.09] bg-[#13151A] p-4 transition duration-200 ease-out hover:-translate-y-0.5 hover:border-white/[0.2]"
     :class="isList ? 'sm:flex-row sm:items-stretch' : ''"
     :style="{ '--cat-color': cat.color, '--card-index': index }"
     :data-category="tool.category"
     :data-id="tool.id"
   >
-    <span
-      aria-hidden="true"
-      class="pointer-events-none absolute -right-20 -top-24 h-44 w-44 rounded-full opacity-20 blur-3xl transition-opacity duration-300 group-hover:opacity-40"
-      :style="{ background: cat.color }"
-    ></span>
     <div
       class="card-media relative overflow-hidden rounded-xl ring-1 ring-white/10"
       :class="[{ 'no-screenshot': !hasScreenshot }, isList ? 'sm:w-72 sm:shrink-0' : '']"
@@ -136,7 +147,7 @@ function onPreviewKey(e: KeyboardEvent) {
           <div class="swap-row">
             <span class="swap-from">{{ tool.insteadOf }}</span>
             <span class="swap-arrow"><AppIcon name="arrow-right-01" /></span>
-            <span class="swap-to">{{ tool.name }}</span>
+            <RouterLink :to="`/tool/${tool.id}`" class="swap-to swap-to-link">{{ tool.name }}</RouterLink>
           </div>
         </div>
       </div>
@@ -177,11 +188,21 @@ function onPreviewKey(e: KeyboardEvent) {
       </div>
       <div class="card-footer">
         <span class="meta">{{ tool.setup }}</span>
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-1.5">
+          <button
+            type="button"
+            class="card-stack-btn"
+            :class="{ active: inStack }"
+            :aria-pressed="inStack"
+            @click="toggleStack"
+          >
+            <AppIcon :name="inStack ? 'tick-04' : 'add-01'" :size="13" />
+            <span>{{ inStack ? "In Stack" : "Stack" }}</span>
+          </button>
           <button class="share-btn" @click="emit('share', tool.id)">
             <AppIcon name="share-01" /> Share
           </button>
-          <a class="link-btn" :href="tool.link" target="_blank" rel="noopener">
+          <a v-if="safeLink" class="link-btn" :href="safeLink" target="_blank" rel="noopener">
             <AppIcon name="external-link" /> Visit
           </a>
         </div>
