@@ -64,6 +64,7 @@
     "simplex-chat",
     "breezy-weather",
     "material-files",
-    "termux"
+    "termux",
+    "orkas"
   ]
 }
