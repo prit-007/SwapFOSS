@@ -6,6 +6,8 @@ import {
 } from "vue-router";
 import SiteLayout from "@/components/layout/SiteLayout.vue";
 import BrowseView from "@/views/BrowseView.vue";
+import StackView from "@/views/StackView.vue";
+import ToolDetailView from "@/views/ToolDetailView.vue";
 import BatchView from "@/views/BatchView.vue";
 import CreateView from "@/views/CreateView.vue";
 import CardView from "@/views/CardView.vue";
@@ -18,6 +20,8 @@ export const routes: RouteRecordRaw[] = [
     component: SiteLayout,
     children: [
       { path: "", name: "home", component: BrowseView },
+      { path: "stack", name: "stack", component: StackView },
+      { path: "tool/:id", name: "tool", component: ToolDetailView },
       { path: "batch", name: "batch", component: BatchView },
       { path: "create", name: "create", component: CreateView },
     ],

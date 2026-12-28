@@ -292,6 +292,7 @@ watch(
 </script>
 
 <template>
+  <div class="page-shell">
   <section class="hero">
     <div class="wrap">
       <h1>Batch export</h1>
@@ -574,4 +575,5 @@ watch(
   <footer v-reveal class="site-footer">
     <div class="wrap">Built for sharing free software with the world.</div>
   </footer>
+  </div>
 </template>

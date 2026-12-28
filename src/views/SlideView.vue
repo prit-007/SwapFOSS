@@ -17,6 +17,7 @@ import {
 import { capturePng } from "@/export/capture";
 import { downloadBlob } from "@/export/render";
 import { usePreviewScale } from "@/composables/usePreviewScale";
+import { useSEO } from "@/composables/useSEO";
 import StageLoader from "@/components/common/StageLoader.vue";
 import LoadError from "@/components/common/LoadError.vue";
 import AppIcon from "@/components/common/AppIcon.vue";
@@ -206,11 +207,35 @@ async function load() {
 }
 
 onMounted(() => {
+  useSEO({
+    title: post.value
+      ? `${post.value.intro.headline} — FOSS swap slide | SwapFOSS`
+      : "Slide Generator — post-ready FOSS swap slides | SwapFOSS",
+    description:
+      post.value?.intro.subhead ||
+      "Generate post-ready slides for your open-source app swaps. Perfect for LinkedIn, Instagram, and X.",
+    url: "https://prit-007.github.io/SwapFOSS/slide",
+  });
   load();
   window.addEventListener("keydown", onKey);
 });
 onBeforeUnmount(() => window.removeEventListener("keydown", onKey));
 watch(() => route.query, load);
+
+// Update SEO meta tags when the slide post loads.
+watch(
+  post,
+  (p) => {
+    if (p) {
+      useSEO({
+        title: `${p.intro.headline} — FOSS swap slide | SwapFOSS`,
+        description: p.intro.subhead,
+        url: "https://prit-007.github.io/SwapFOSS/slide",
+      });
+    }
+  },
+  { immediate: true },
+);
 
 async function download() {
   const node = stage.value?.querySelector(".export-card") as HTMLElement | null;

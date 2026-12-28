@@ -1,4 +1,11 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { test, expect, type Page } from "@playwright/test";
+
+const manifest = JSON.parse(
+  readFileSync(resolve(process.cwd(), "public/data/manifest.json"), "utf8"),
+) as { tools: string[] };
+const TOTAL_TOOLS = manifest.tools.length;
 
 function collectErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -33,9 +40,9 @@ test("infinite scroll loads more tools when scrolling near bottom", async ({ pag
       },
       { timeout: 15_000 },
     )
-    .toBe(65);
+    .toBe(TOTAL_TOOLS);
   await expect(page.locator(".load-more-end")).toBeVisible();
-  await expect(page.locator(".load-more-end")).toContainText("You've explored all 65 tools");
+  await expect(page.locator(".load-more-end")).toContainText(`You've explored all ${TOTAL_TOOLS} tools`);
 });
 
 test("clicking search clear button clears the search query", async ({ page }) => {
@@ -332,7 +339,7 @@ test("category filter counts add up to the total", async ({ page }) => {
   await expect(page.locator(".filter-btn").nth(1)).toBeVisible();
   const counts = (await page.locator(".filter-btn .filter-count").allInnerTexts()).map(Number);
   const [total, ...perCategory] = counts;
-  expect(total).toBeGreaterThan(15);
+  expect(total).toBe(TOTAL_TOOLS);
   expect(perCategory.reduce((a, b) => a + b, 0)).toBe(total);
 });
 
@@ -514,6 +521,75 @@ test("batch page interactive Post Studio toggles, switches platforms and angles,
   await expect(firstCard.locator(".studio-box")).toBeHidden();
 });
 
+test("tool dossier page renders swap breakdown, stack toggle, and interactive setup steps", async ({ page }) => {
+  await page.goto("tool/jellyfin");
+  await expect(page.locator(".dossier-title")).toContainText("Jellyfin");
+  await expect(page.locator(".dossier-instead")).toContainText("Netflix / Plex");
+  await expect(page.locator(".dossier-step").first()).toBeVisible();
+
+  // Check interactive setup checklist
+  const firstStep = page.locator(".dossier-step").first();
+  await firstStep.click();
+  await expect(firstStep).toHaveClass(/completed/);
+
+  // Toggle Add to My Stack
+  const stackBtn = page.locator(".dossier-stack-btn");
+  await expect(stackBtn).toContainText("Add to My Stack");
+  await stackBtn.click();
+  await expect(stackBtn).toContainText("In My Stack");
+
+  // Header stack badge updates
+  await expect(page.locator(".nav-stack-badge")).toContainText("1");
+});
+
+test("my stack page loads starter kits, tracks replaced apps, and exports markdown", async ({ page }) => {
+  await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("stack");
+  await expect(page.locator(".stack-empty")).toBeVisible();
+
+  // Load a starter kit
+  await page.locator(".starter-kit-btn").first().click();
+  await expect(page.locator(".stack-tool-row").first()).toBeVisible();
+  await expect(page.locator(".stack-replaced-count")).not.toHaveText("0");
+
+  // Export Markdown copies stack
+  await page.locator(".stack-export-md-btn").click();
+  await expect(page.locator(".toast", { hasText: "Stack copied" })).toBeVisible();
+});
+
+test("command palette opens with Ctrl+K, searches tools, and navigates to dossier", async ({ page }) => {
+  await page.goto("");
+  await expect(page.locator(".swap-card").first()).toBeVisible();
+
+  await page.keyboard.press("Control+k");
+  await expect(page.locator(".cmd-panel")).toBeVisible();
+
+  await page.locator(".cmd-input").fill("bitwarden");
+  await expect(page.locator(".cmd-item", { hasText: "Bitwarden" })).toBeVisible();
+  await page.locator(".cmd-item", { hasText: "Bitwarden" }).click();
+
+  await expect(page).toHaveURL(/\/tool\/bitwarden/);
+  await expect(page.locator(".dossier-title")).toContainText("Bitwarden");
+});
+
+test("browse hero live swap showcase and card stack bookmark work interactively", async ({ page }) => {
+  await page.goto("");
+  const showcase = page.locator(".hero-swap-showcase");
+  await expect(showcase).toBeVisible();
+
+  const initialName = await showcase.locator(".showcase-to-name").innerText();
+  await showcase.locator(".showcase-next-btn").click();
+  await expect(showcase.locator(".showcase-to-name")).not.toHaveText(initialName);
+
+  // Bookmark first card from browse grid
+  const firstCard = page.locator(".swap-card").first();
+  const stackBtn = firstCard.locator(".card-stack-btn");
+  await expect(stackBtn).toBeVisible();
+  await stackBtn.click();
+  await expect(stackBtn).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".nav-stack-badge")).toContainText("1");
+});
+
 test.describe("mobile viewport", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
@@ -539,6 +615,18 @@ test.describe("mobile viewport", () => {
   test("create has no horizontal scroll", async ({ page }) => {
     await page.goto("create");
     await expect(page.locator("#f-id")).toBeVisible();
+    await expectNoHorizontalOverflow(page);
+  });
+
+  test("stack has no horizontal scroll", async ({ page }) => {
+    await page.goto("stack");
+    await expect(page.locator(".stack-empty")).toBeVisible();
+    await expectNoHorizontalOverflow(page);
+  });
+
+  test("tool dossier has no horizontal scroll", async ({ page }) => {
+    await page.goto("tool/jellyfin");
+    await expect(page.locator(".dossier-title")).toBeVisible();
     await expectNoHorizontalOverflow(page);
   });
 

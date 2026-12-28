@@ -20,23 +20,10 @@
 <meta name="twitter:title" content="SwapFOSS — free, open-source alternatives to the apps you use" />
 <meta name="twitter:description" content="Browse FOSS swaps and export post-ready carousels — one tool at a time." />
 <meta name="twitter:image" content="https://prit-007.github.io/SwapFOSS/assets/og-image.png" />
-<script>
-  // Decode the 404.html SPA redirect (pathname "/SwapFOSS/?/route&query") back
-  // into a clean history-mode URL before the app boots. l.pathname always ends
-  // with "/" here, so slice(0, -1) preserves the subpath base.
-  (function (l) {
-    if (l.search[1] === "/") {
-      var decoded = l.search
-        .slice(1)
-        .split("&")
-        .map(function (s) {
-          return s.replace(/~and~/g, "&");
-        })
-        .join("?");
-      window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
-    }
-  })(window.location);
-</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' data: blob:; base-uri 'self'; form-action 'none';" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta http-equiv="X-Content-Type-Options" content="nosniff" />
+<script src="js/spa-redirect.js"></script>
 </head>
 <body>
 <div id="app"></div>

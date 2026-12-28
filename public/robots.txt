@@ -1,0 +1,5 @@
+# SwapFOSS robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://prit-007.github.io/SwapFOSS/sitemap.xml

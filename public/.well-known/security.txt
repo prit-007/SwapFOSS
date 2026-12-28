@@ -1,0 +1,5 @@
+# SwapFOSS security policy
+# See https://github.com/prit-007/SwapFOSS/security/policy
+
+Contact: https://github.com/prit-007/SwapFOSS/issues
+Policy: https://github.com/prit-007/SwapFOSS/security/policy

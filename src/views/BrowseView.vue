@@ -1,8 +1,10 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import { RouterLink, useRoute, useRouter } from "vue-router";
 import { SORT_OPTIONS, isSortKey, useCatalogStore, type SortKey } from "@/stores/catalog";
+import { useStackStore } from "@/stores/stack";
 import { useShareCard } from "@/composables/useShareCard";
+import { useSEO } from "@/composables/useSEO";
 import { useToast } from "@/composables/useToast";
 import SwapCard from "@/components/browse/SwapCard.vue";
 import SkeletonGrid from "@/components/browse/SkeletonGrid.vue";
@@ -19,6 +21,7 @@ type ViewMode = "grid" | "list";
 const route = useRoute();
 const router = useRouter();
 const catalog = useCatalogStore();
+const stack = useStackStore();
 const toast = useToast();
 const {
   open: shareOpen,
@@ -57,6 +60,28 @@ const shown = computed(() => allShown.value.slice(0, visibleCount.value));
 const hasMore = computed(() => visibleCount.value < allShown.value.length);
 const total = computed(() => catalog.tools.length);
 const totalStarsLabel = computed(() => formatStars(catalog.totalStars));
+
+const SHOWCASE_IDS = ["jellyfin", "bitwarden", "immich", "metrolist", "appflowy", "localsend"];
+const showcaseIndex = ref(0);
+const showcaseTools = computed(() => {
+  const map = new Map(catalog.tools.map((t) => [t.id, t]));
+  const picked = SHOWCASE_IDS.map((id) => map.get(id)).filter((t): t is Tool => Boolean(t));
+  return picked.length ? picked : catalog.tools.slice(0, 6);
+});
+const activeShowcase = computed(() => showcaseTools.value[showcaseIndex.value] || null);
+const activeShowcaseCat = computed(() =>
+  activeShowcase.value
+    ? catalog.categories[activeShowcase.value.category] || {
+        label: activeShowcase.value.category,
+        color: "#FF5A5F",
+      }
+    : { label: "", color: "#FF5A5F" },
+);
+
+function nextShowcase() {
+  if (!showcaseTools.value.length) return;
+  showcaseIndex.value = (showcaseIndex.value + 1) % showcaseTools.value.length;
+}
 const resultLabel = computed(() =>
   shown.value.length === total.value
     ? `${total.value} tools`
@@ -78,6 +103,12 @@ const emptyTitle = computed(() => {
 });
 
 onMounted(() => {
+  useSEO({
+    title: "SwapFOSS — free, open-source alternatives to the apps you use",
+    description:
+      "A growing collection of free, open-source alternatives to the apps everyone already uses — one swap at a time.",
+    url: "https://prit-007.github.io/SwapFOSS/",
+  });
   if (!catalog.tools.length) catalog.load();
   window.addEventListener("keydown", onKeydown);
   window.addEventListener("scroll", onWindowScroll, { passive: true });
@@ -268,23 +299,82 @@ watch(
 </script>
 
 <template>
+  <div class="page-shell">
   <section class="hero">
-    <div class="wrap">
-      <h1>Free, open-source swaps for the apps you already use</h1>
-      <p>
-        No subscriptions. No one watching what you watch, hear, or send. Same jobs
-        done, none of the strings attached — one tool at a time.
-      </p>
-      <div v-if="!catalog.loading && !catalog.error" class="hero-stats">
-        <span class="hero-stat">
-          <AppIcon name="grid-view" :size="15" /> {{ total }} open-source tools
-        </span>
-        <span class="hero-stat">
-          <AppIcon name="list-view" :size="15" /> {{ filterIds.length - 1 }} categories
-        </span>
-        <span class="hero-stat">
-          <AppIcon name="star" :size="15" /> {{ totalStarsLabel }} GitHub stars
-        </span>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Free, open-source swaps for the apps you already use</h1>
+        <p>
+          No subscriptions. No one watching what you watch, hear, or send. Same jobs
+          done, none of the strings attached — one tool at a time.
+        </p>
+        <div v-if="!catalog.loading && !catalog.error" class="hero-stats">
+          <span class="hero-stat">
+            <AppIcon name="grid-view" :size="15" /> {{ total }} open-source tools
+          </span>
+          <span class="hero-stat">
+            <AppIcon name="list-view" :size="15" /> {{ filterIds.length - 1 }} categories
+          </span>
+          <span class="hero-stat">
+            <AppIcon name="star" :size="15" /> {{ totalStarsLabel }} GitHub stars
+          </span>
+        </div>
+        <div class="hero-actions">
+          <RouterLink to="/stack" class="hero-cta-primary">
+            <AppIcon name="star" :size="15" />
+            {{ stack.count > 0 ? `My Stack (${stack.count})` : "Build My Stack" }}
+          </RouterLink>
+          <RouterLink to="/batch" class="hero-cta-secondary">
+            <AppIcon name="download-01" :size="15" /> Export Carousels
+          </RouterLink>
+        </div>
+      </div>
+
+      <div v-if="activeShowcase" class="hero-swap-showcase" :style="{ '--cat-color': activeShowcaseCat.color }">
+        <div class="showcase-header">
+          <span class="showcase-label">Featured swap</span>
+          <div class="showcase-controls">
+            <span class="showcase-counter">{{ showcaseIndex + 1 }} / {{ showcaseTools.length }}</span>
+            <button
+              type="button"
+              class="showcase-next-btn"
+              aria-label="Next featured swap"
+              @click="nextShowcase"
+            >
+              Next swap <AppIcon name="arrow-right-01" :size="14" />
+            </button>
+          </div>
+        </div>
+
+        <Transition name="swap-flip" mode="out-in">
+          <div :key="activeShowcase.id" class="showcase-body">
+            <div class="showcase-identity">
+              <img
+                v-if="activeShowcase.logo"
+                :src="activeShowcase.logo"
+                :alt="activeShowcase.name"
+                class="showcase-logo"
+              />
+              <div>
+                <div class="showcase-from">
+                  <span class="strike">{{ activeShowcase.insteadOf }}</span>
+                  <AppIcon name="arrow-right-01" :size="13" />
+                </div>
+                <RouterLink :to="`/tool/${activeShowcase.id}`" class="showcase-to-name">
+                  {{ activeShowcase.name }}
+                </RouterLink>
+              </div>
+              <span class="showcase-cat">{{ activeShowcaseCat.label }}</span>
+            </div>
+            <p class="showcase-hook">{{ activeShowcase.hook }}</p>
+            <div class="showcase-footer">
+              <span class="showcase-setup">{{ activeShowcase.setup }}</span>
+              <RouterLink :to="`/tool/${activeShowcase.id}`" class="showcase-link">
+                Open dossier <AppIcon name="arrow-right-01" :size="13" />
+              </RouterLink>
+            </div>
+          </div>
+        </Transition>
       </div>
     </div>
   </section>
@@ -526,4 +616,5 @@ watch(
     :data-url="shareDataUrl"
     @close="closeShare"
   />
+  </div>
 </template>

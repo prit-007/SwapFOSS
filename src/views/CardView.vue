@@ -10,6 +10,7 @@ import StageLoader from "@/components/common/StageLoader.vue";
 import LoadError from "@/components/common/LoadError.vue";
 import AppIcon from "@/components/common/AppIcon.vue";
 import { usePreviewScale } from "@/composables/usePreviewScale";
+import { useSEO } from "@/composables/useSEO";
 import type { IconName } from "@/icons";
 
 type StatusKey = "idle" | "rendering" | "saved" | "failed";
@@ -40,6 +41,16 @@ const html = computed(() =>
 );
 
 onMounted(() => {
+  useSEO({
+    title: tool.value
+      ? `${tool.value.name} swap card — open-source alternative | SwapFOSS`
+      : "Swap Card Generator — post-ready FOSS swap cards | SwapFOSS",
+    description:
+      tool.value?.hook ||
+      "Generate a 1080×1350 post-ready swap card for any open-source tool. Perfect for LinkedIn, Instagram, and X.",
+    url: "https://prit-007.github.io/SwapFOSS/card",
+    image: tool.value?.screenshot || tool.value?.logo,
+  });
   if (!catalog.tools.length) catalog.load();
 });
 watch(
