@@ -1,0 +1,16 @@
+{
+  "id": "post-033",
+  "title": "Pocket Arcade & Manga Reading",
+  "intro": {
+    "eyebrow": "Big Tech swaps, part 33",
+    "headline": "Turn your phone into a retro console and ad-free manga reader.",
+    "subhead": "Lemuroid and Kotatsu bring multi-system Libretro emulation and offline-ready manga to Android.",
+    "pills": ["10+ retro consoles", "Offline downloads", "Gamepad ready", "Zero ads"],
+    "hl": { "word": "retro console", "color": "#6BCB77" }
+  },
+  "tools": ["lemuroid", "kotatsu"],
+  "outro": {
+    "headline": "Entertainment on flights and commutes, with zero pop-ups.",
+    "subhead": "Both apps are free, open-source, and work offline once downloaded."
+  }
+}

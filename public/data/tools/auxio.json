@@ -1,0 +1,41 @@
+{
+  "id": "auxio",
+  "name": "Auxio",
+  "category": "music",
+  "insteadOf": "Poweramp / Stock Music Players",
+  "hook": "Strictly offline, ultra-fast local music player built on Jetpack Media3 with gapless playback.",
+  "bullets": [
+    "Fast, accurate local music library indexing with multi-artist & ReplayGain support",
+    "Gapless playback, precise seeking, and clean Material You interface",
+    "Zero internet permission, zero ads, zero bloat"
+  ],
+  "features": [
+    "100% offline",
+    "Gapless playback",
+    "ReplayGain",
+    "Media3",
+    "GPL-3.0"
+  ],
+  "benefits": [
+    "Plays your FLAC, MP3, OGG, and Opus library reliably without streaming clutter",
+    "Respects embedded tags properly — even multi-artist albums and disc numbers",
+    "Completely private with zero network access"
+  ],
+  "setupSteps": [
+    "Install Auxio from F-Droid or GitHub Releases",
+    "Select your local Music folders when prompted",
+    "Browse by album, artist, genre, or folder and hit play"
+  ],
+  "details": "Auxio is a minimalist, high-craft local music player for Android built with Google's Jetpack Media3 / ExoPlayer. Unlike bloated commercial players, Auxio requests zero internet permissions, indexes thousands of tracks in seconds, handles complex multi-artist metadata cleanly, and delivers true gapless playback with ReplayGain normalization.",
+  "setup": "App (Android) — install via F-Droid or GitHub",
+  "difficulty": "easy",
+  "link": "https://github.com/OxygenCobalt/Auxio",
+  "repo": "https://github.com/OxygenCobalt/Auxio",
+  "logo": "assets/logos/auxio.png",
+  "screenshot": "assets/screenshots/auxio.png",
+  "screenshotType": "portrait",
+  "tags": [
+    "install-and-use",
+    "offline-first"
+  ]
+}

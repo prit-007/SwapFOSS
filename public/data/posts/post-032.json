@@ -1,0 +1,16 @@
+{
+  "id": "post-032",
+  "title": "Ad-Free Mobile Entertainment",
+  "intro": {
+    "eyebrow": "Big Tech swaps, part 32",
+    "headline": "Stream video, music, and offline FLACs without a single subscription.",
+    "subhead": "LibreTube, OuterTune, and Auxio replace YouTube, YouTube Music, and bloated music players.",
+    "pills": ["SponsorBlock", "Synced lyrics", "100% offline option", "Zero tracking"],
+    "hl": { "word": "subscription", "color": "#FF5A5F" }
+  },
+  "tools": ["libretube", "outertune", "auxio"],
+  "outro": {
+    "headline": "Play what you want, skip the ads, own your library.",
+    "subhead": "Three lightweight Android media apps built by the open-source community."
+  }
+}

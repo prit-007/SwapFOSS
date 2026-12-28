@@ -1,0 +1,42 @@
+{
+  "id": "lawnchair",
+  "name": "Lawnchair",
+  "category": "utility",
+  "insteadOf": "Pixel Launcher / Nova Launcher",
+  "hook": "Pixel-clean home screen with Material You theming, custom icon packs, and zero telemetry.",
+  "bullets": [
+    "Built on AOSP Launcher3 with full Material You dynamic color support",
+    "Supports third-party icon packs, custom icon shapes, and grid sizing",
+    "QuickSwitch integration for Android recents and At a Glance widget"
+  ],
+  "features": [
+    "Material You",
+    "Icon packs",
+    "Custom grid",
+    "Zero ads",
+    "FOSS"
+  ],
+  "benefits": [
+    "Gives any Android phone the clean Pixel Launcher feel without Google lock-in",
+    "Lets you mix custom icon packs and At a Glance widgets freely",
+    "No analytics, no sponsored app suggestions, no paid pro tier"
+  ],
+  "setupSteps": [
+    "Install Lawnchair from GitHub Releases or Obtainium",
+    "Set Lawnchair as your default Home app in Android settings",
+    "Long-press the home screen to open Home Settings and customize grid, icons, and fonts"
+  ],
+  "details": "Lawnchair bridges the gap between stock Android's clean Pixel Launcher aesthetic and the deep customization power users miss from proprietary launchers like Nova. Built directly on AOSP's Launcher3, it brings Material You dynamic accents, custom icon pack support, adjustable app drawer grids, and themed icons without telemetry or paywalled features.",
+  "setup": "App (Android) — set as default launcher",
+  "difficulty": "easy",
+  "link": "https://lawnchair.app",
+  "repo": "https://github.com/LawnchairLauncher/lawnchair",
+  "logo": "assets/logos/lawnchair.png",
+  "screenshot": "assets/screenshots/lawnchair.jpg",
+  "screenshotType": "portrait",
+  "tags": [
+    "install-and-use",
+    "plug-and-play",
+    "offline-first"
+  ]
+}

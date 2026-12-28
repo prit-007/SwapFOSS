@@ -1,0 +1,41 @@
+{
+  "id": "doodle-android",
+  "name": "Doodle",
+  "category": "utility",
+  "insteadOf": "Pixel Live Wallpapers",
+  "hook": "Battery-friendly open-source Pixel-style geometric live wallpapers with Material You and dark mode.",
+  "bullets": [
+    "Inspired by Google Pixel's minimalist Doodle live wallpaper collection",
+    "Responds subtly to tilt, swipe, and unlock without draining battery",
+    "Automatic dark-mode switching and Material You color extraction"
+  ],
+  "features": [
+    "Live wallpaper",
+    "Material You",
+    "Auto dark mode",
+    "Low battery",
+    "GPL-3.0"
+  ],
+  "benefits": [
+    "Brings crisp, playful motion to your home screen without heavy 3D GPU drain",
+    "Matches your system dark/light schedule automatically",
+    "Completely offline and open-source"
+  ],
+  "setupSteps": [
+    "Install Doodle from F-Droid or GitHub Releases",
+    "Open the app to pick a design and customize color themes",
+    "Tap Set Wallpaper for Home screen or Home & Lock screen"
+  ],
+  "details": "Doodle is a ground-up open-source reimagining of Google's Pixel Doodle live wallpapers. Rendered cleanly using Android's native canvas with minimal wakeups, it reacts subtly when you unlock your phone or swipe between pages, automatically shifting palettes when dark mode kicks in.",
+  "setup": "App (Android) — install and set as live wallpaper",
+  "difficulty": "easy",
+  "link": "https://github.com/patzly/doodle-android",
+  "repo": "https://github.com/patzly/doodle-android",
+  "logo": "assets/logos/doodle-android.png",
+  "screenshot": "assets/screenshots/doodle-android.jpg",
+  "screenshotType": "portrait",
+  "tags": [
+    "install-and-use",
+    "offline-first"
+  ]
+}

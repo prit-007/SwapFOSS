@@ -1,0 +1,41 @@
+{
+  "id": "lemuroid",
+  "name": "Lemuroid",
+  "category": "home",
+  "insteadOf": "Paid Console Emulators",
+  "hook": "All-in-one open-source retro game emulator for Android covering NES, SNES, GBA, N64, PSP, and DS.",
+  "bullets": [
+    "Powered by Libretro cores — no manual core configuration required",
+    "Supports NES, SNES, Game Boy, GBA, NDS, N64, PlayStation, PSP, and Sega systems",
+    "Auto-save states, local multiplayer, gamepad support, and clean TV/handheld UI"
+  ],
+  "features": [
+    "Multi-system",
+    "Libretro",
+    "Save states",
+    "Gamepad ready",
+    "GPL-3.0"
+  ],
+  "benefits": [
+    "Replaces a dozen ad-filled Play Store emulators with one cohesive, ad-free app",
+    "Automatically scans your ROM folder and fetches box art",
+    "Works seamlessly with Bluetooth controllers and Android TV"
+  ],
+  "setupSteps": [
+    "Install Lemuroid from F-Droid, Google Play, or GitHub Releases",
+    "Point Lemuroid to your legal ROMs directory",
+    "Pick a game and play with touch controls or a Bluetooth controller"
+  ],
+  "details": "Lemuroid wraps the power of Libretro emulation cores into a polished, zero-config Android app. Instead of juggling complicated RetroArch menus or paying for sketchy Play Store emulators, you simply point Lemuroid at your game backups and it automatically configures controllers, save states, and display shaders.",
+  "setup": "App (Android) — install and point to ROMs folder",
+  "difficulty": "easy",
+  "link": "https://github.com/Swordfish90/Lemuroid",
+  "repo": "https://github.com/Swordfish90/Lemuroid",
+  "logo": "assets/logos/lemuroid.png",
+  "screenshot": "assets/screenshots/lemuroid.jpg",
+  "screenshotType": "portrait",
+  "tags": [
+    "install-and-use",
+    "offline-first"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "muzei",
+  "name": "Muzei",
+  "category": "utility",
+  "insteadOf": "Daily Wallpaper Subscription Apps",
+  "hook": "Classic open-source live wallpaper that refreshes daily with fine art or your own photos, subtly blurred for legibility.",
+  "bullets": [
+    "Refreshes your home screen daily with museum artwork or local photo albums",
+    "Automatically blurs and dims the wallpaper so app icons remain crisp, unblurring on double-tap",
+    "Extensible plugin API supporting dozens of community wallpaper sources"
+  ],
+  "features": [
+    "Live wallpaper",
+    "Smart blur",
+    "Plugin sources",
+    "Local photos",
+    "Apache-2.0"
+  ],
+  "benefits": [
+    "Turns your phone into a living art gallery without sacrificing icon readability",
+    "Zero ads or subscriptions — works with your own photos offline too",
+    "Plugin architecture lets you plug in NASA APOD, Unsplash, or Reddit feeds"
+  ],
+  "setupSteps": [
+    "Install Muzei from F-Droid, Google Play, or GitHub Releases",
+    "Activate Muzei as your Live Wallpaper",
+    "Choose Featured Art, My Photos, or install third-party Muzei source plugins"
+  ],
+  "details": "Created by Roman Nurik, Muzei is an iconic open-source Android live wallpaper app. Its signature trick solves the biggest problem with busy wallpapers: it gently blurs and dims the artwork behind your icons so text stays legible, and temporarily reveals the crisp painting when you double-tap an empty spot on your home screen.",
+  "setup": "App (Android) — activate as live wallpaper",
+  "difficulty": "easy",
+  "link": "https://muzei.co",
+  "repo": "https://github.com/romannurik/muzei",
+  "logo": "assets/logos/muzei.png",
+  "screenshot": "assets/screenshots/muzei.jpg",
+  "screenshotType": "landscape",
+  "tags": [
+    "install-and-use",
+    "plug-and-play"
+  ]
+}

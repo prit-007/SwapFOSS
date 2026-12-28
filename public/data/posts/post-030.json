@@ -1,0 +1,16 @@
+{
+  "id": "post-030",
+  "title": "The Android Home Screen Makeover",
+  "intro": {
+    "eyebrow": "Big Tech swaps, part 30",
+    "headline": "Give your phone a clean Material You makeover — zero launcher ads.",
+    "subhead": "Lawnchair, Arcticons, Fossify Launcher, and Iconify replace bloated OEM home screens and paid icon packs.",
+    "pills": ["8,300+ free icons", "Material You", "SystemUI tweaks", "Zero ads"],
+    "hl": { "word": "makeover", "color": "#F97316" }
+  },
+  "tools": ["lawnchair", "arcticons", "fossify-launcher", "iconify"],
+  "outro": {
+    "headline": "Your home screen should work for you, not ad networks.",
+    "subhead": "Swap your launcher, unify your icons, and keep every pixel open-source."
+  }
+}
