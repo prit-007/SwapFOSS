@@ -603,13 +603,27 @@ test("posts page filters posts and customizes card look in sync with preview", a
   expect(filteredCards).toBeLessThan(totalCards);
   await page.locator(".batch-search-input").fill("");
 
-  // Switch card look to Terminal on first card and open Preview
+  // Switch card look to Terminal on first card and verify live inline preview updates
   const firstCard = page.locator(".batch-post-card").first();
   await firstCard.locator(".batch-style-select").selectOption("terminal");
-  await firstCard.locator(".batch-post-preview").click();
+  await expect(firstCard.locator(".batch-live-viewport .export-card")).toHaveAttribute(
+    "data-card-style",
+    "terminal",
+  );
 
+  // Flip to slide 2 right on the batch card
+  await firstCard.locator('.batch-live-btn[aria-label="Next slide preview"]').click();
+  await expect(firstCard.locator(".batch-live-counter")).toContainText("2 /");
+
+  // Customize brand handle and verify live preview reflects it
+  await page.locator(".batch-brand-input").fill("@myfoss");
+  await expect(firstCard.locator(".batch-live-viewport .export-card")).toContainText("@myfoss");
+
+  // Open Preview and verify 1:1 sync
+  await firstCard.locator(".batch-post-preview").click();
   await expect(page).toHaveURL(/style=terminal/);
   await expect(page.locator("#stage .export-card")).toHaveAttribute("data-card-style", "terminal");
+  await expect(page.locator("#stage .export-card")).toContainText("@myfoss");
 });
 
 test.describe("mobile viewport", () => {

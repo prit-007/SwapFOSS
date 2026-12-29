@@ -3,6 +3,15 @@ import type { CardStyle, PresetKey } from "@/export/presets";
 
 export const PIN = "swapfoss2026";
 export const PIN_FILL_KEY = "swapfoss-fill-pin";
+const BRAND_KEY = "swapfoss-brand-handle";
+
+function loadBrand(): string {
+  try {
+    return localStorage.getItem(BRAND_KEY) || "SwapFOSS";
+  } catch {
+    return "SwapFOSS";
+  }
+}
 
 export const useBatchStore = defineStore("batch", {
   state: () => ({
@@ -12,6 +21,7 @@ export const useBatchStore = defineStore("batch", {
     bulkPreset: "linkedin" as PresetKey,
     bulkTheme: false,
     bulkStyle: "editorial" as CardStyle,
+    brandHandle: loadBrand(),
     pinRemember: false,
   }),
   getters: {
@@ -20,6 +30,14 @@ export const useBatchStore = defineStore("batch", {
     styleFor: (s) => (id: string): CardStyle => s.styles[id] ?? "editorial",
   },
   actions: {
+    setBrandHandle(val: string) {
+      this.brandHandle = val.trim() || "SwapFOSS";
+      try {
+        localStorage.setItem(BRAND_KEY, this.brandHandle);
+      } catch {
+        // Ignore storage errors
+      }
+    },
     setPreset(id: string, key: PresetKey) {
       this.presets[id] = key;
     },

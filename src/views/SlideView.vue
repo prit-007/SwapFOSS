@@ -112,10 +112,10 @@ const html = computed(() => {
   const style = cardStyle.value;
 
   if (type.value === "intro") {
-    return introCardHTML(post.value, preset, light, total, postTools.value, style);
+    return introCardHTML(post.value, preset, light, total, postTools.value, style, batch.brandHandle);
   }
   if (type.value === "outro") {
-    return outroCardHTML(post.value, preset, light, total, style);
+    return outroCardHTML(post.value, preset, light, total, style, batch.brandHandle);
   }
   if (type.value === "deep") {
     const index = slides.value.findIndex((s) => s.type === "deep" && s.part === part.value) + 1;
@@ -126,11 +126,12 @@ const html = computed(() => {
           preset,
           light,
           cardStyle: style,
+          brandHandle: batch.brandHandle,
         })
       : "";
   }
   return tool.value && cat.value
-    ? toolCardHTML(tool.value, cat.value, preset, light, { index: idx.value + 1, total }, style)
+    ? toolCardHTML(tool.value, cat.value, preset, light, { index: idx.value + 1, total }, style, batch.brandHandle)
     : "";
 });
 

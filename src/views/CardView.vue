@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from "vue";
 import { RouterLink, useRoute } from "vue-router";
 import { useCatalogStore } from "@/stores/catalog";
+import { useBatchStore } from "@/stores/batch";
 import { CARD_STYLES, PRESETS, type CardStyle } from "@/export/presets";
 import { toolCardHTML } from "@/export/cards";
 import { capturePng } from "@/export/capture";
@@ -23,6 +24,7 @@ const STATUS: Record<StatusKey, { icon: IconName; label: string }> = {
 
 const route = useRoute();
 const catalog = useCatalogStore();
+const batch = useBatchStore();
 
 const { stage, frameStyle, stageStyle } = usePreviewScale();
 const busy = ref(false);
@@ -40,7 +42,15 @@ const cat = computed(() =>
 );
 const html = computed(() =>
   tool.value && cat.value
-    ? toolCardHTML(tool.value, cat.value, PRESETS.linkedin, lightTheme.value, undefined, cardStyle.value)
+    ? toolCardHTML(
+        tool.value,
+        cat.value,
+        PRESETS.linkedin,
+        lightTheme.value,
+        undefined,
+        cardStyle.value,
+        batch.brandHandle,
+      )
     : "",
 );
 

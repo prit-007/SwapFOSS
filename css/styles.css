@@ -1113,11 +1113,7 @@ a { color: inherit; }
 }
 
 .export-card::before {
-  content: "";
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 10px;
-  background: var(--cat-color, var(--dev));
+  display: none;
 }
 
 .export-card.intro::before,
@@ -2881,8 +2877,7 @@ a { color: inherit; }
 
 /* Deep-dive light theme (batch exporter) */
 .export-card.deep[data-theme="light"] {
-  background: #ffffff;
-  border-color: rgba(0, 0, 0, 0.08);
+  border-color: rgba(11, 12, 14, 0.1);
 }
 .export-card.deep[data-theme="light"] .deep-kicker {
   background: rgba(0, 0, 0, 0.04);
@@ -5120,4 +5115,108 @@ svg.ico {
   #download-btn.dl-state-failed {
     animation: none !important;
   }
+}
+
+
+/* ---------- Batch Live Visual Slide Preview & Brand Input ---------- */
+.batch-brand-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.batch-brand-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.batch-brand-input {
+  width: 120px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: #0b0c0e;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.batch-brand-input:focus {
+  border-color: var(--border-strong);
+}
+
+.batch-live-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.batch-live-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.batch-live-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-faint);
+  text-transform: capitalize;
+}
+
+.batch-live-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.batch-live-counter {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  min-width: 36px;
+  text-align: center;
+}
+
+.batch-live-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.batch-live-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+}
+
+.batch-live-btn:active {
+  transform: scale(0.94);
+}
+
+.batch-live-viewport {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #0b0c0e;
+  position: relative;
+}
+
+.batch-live-scaler {
+  pointer-events: none;
+  user-select: none;
 }
