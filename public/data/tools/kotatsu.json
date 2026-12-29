@@ -1,0 +1,41 @@
+{
+  "id": "kotatsu",
+  "name": "Kotatsu",
+  "category": "reading",
+  "insteadOf": "Ad-heavy Manga Sites & Paid Readers",
+  "hook": "Clean open-source manga reader for Android with built-in sources, offline downloads, and incognito mode.",
+  "bullets": [
+    "Built-in catalog of online manga sources — ready to search and read immediately",
+    "Download chapters locally for offline reading on flights or commutes",
+    "Tracking integration (MyAnimeList, AniList, Shikimori) and incognito reading mode"
+  ],
+  "features": [
+    "Built-in sources",
+    "Offline downloads",
+    "AniList / MAL sync",
+    "Incognito mode",
+    "GPL-3.0"
+  ],
+  "benefits": [
+    "Zero pop-up ads or broken web-browser tabs when reading manga",
+    "Smooth vertical webtoon and standard paged reader modes",
+    "Automatic updates and backup/restore for your reading library"
+  ],
+  "setupSteps": [
+    "Install Kotatsu from F-Droid or GitHub Releases",
+    "Browse the built-in Explore tab or enable your preferred language sources",
+    "Bookmark series or download chapters for offline reading"
+  ],
+  "details": "Kotatsu is a polished, open-source Android manga reader designed for simplicity. Unlike extension-based readers, Kotatsu ships with curated sources built right in, alongside a responsive reader supporting webtoons, left-to-right or right-to-left paging, offline CBZ/ZIP downloads, and tracker sync with AniList and MyAnimeList.",
+  "setup": "App (Android) — install APK or via F-Droid",
+  "difficulty": "easy",
+  "link": "https://kotatsu.app",
+  "repo": "https://github.com/KotatsuApp/Kotatsu",
+  "logo": "assets/logos/kotatsu.png",
+  "screenshot": "assets/screenshots/kotatsu.png",
+  "screenshotType": "portrait",
+  "tags": [
+    "install-and-use",
+    "offline-first"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "post-031",
+  "title": "Open-Source Wallpapers & Live Motion",
+  "intro": {
+    "eyebrow": "Big Tech swaps, part 31",
+    "headline": "Ditch ad-filled wallpaper apps for clean art and live motion.",
+    "subhead": "WallFlow, Wall You, Doodle, and Muzei bring Wallhaven 4K curation, smart blur, and battery-friendly live backgrounds.",
+    "pills": ["Wallhaven 4K", "Auto-rotation", "Battery-friendly live", "Zero watermarks"],
+    "hl": { "word": "live motion", "color": "#3B82F6" }
+  },
+  "tools": ["wallflow", "wall-you", "doodle-android", "muzei"],
+  "outro": {
+    "headline": "Fresh wallpapers every morning without a single pop-up ad.",
+    "subhead": "All four apps are free, open-source, and available on F-Droid or GitHub."
+  }
+}

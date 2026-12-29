@@ -1,0 +1,40 @@
+{
+  "id": "wall-you",
+  "name": "Wall You",
+  "category": "utility",
+  "insteadOf": "Zedge / Unsplash Paid Apps",
+  "hook": "Privacy-focused Material Design 3 wallpaper app with Wallhaven feeds, filters, and auto-rotation.",
+  "bullets": [
+    "Native Material You interface with smooth category browsing and search",
+    "Built-in image adjustment filters (blur, contrast, brightness) before applying",
+    "Automatic background wallpaper changer with history and favorites"
+  ],
+  "features": [
+    "Material Design 3",
+    "Wallhaven",
+    "Image filters",
+    "Auto-changer",
+    "GPL-3.0"
+  ],
+  "benefits": [
+    "Tweak wallpaper blur or brightness directly in-app so home screen icons stay readable",
+    "Zero tracking SDKs, zero subscription nags, zero watermarks",
+    "Part of the privacy-first You-Apps ecosystem"
+  ],
+  "setupSteps": [
+    "Install Wall You from F-Droid or GitHub Releases",
+    "Browse curated collections or search by resolution and aspect ratio",
+    "Apply directly or schedule automatic daily rotation"
+  ],
+  "details": "Built by the You-Apps team, Wall You brings Material Design 3 polish to wallpaper discovery. It pulls high-resolution artwork via the Wallhaven API, lets you apply subtle blur or contrast filters right before setting, keeps a local history of past wallpapers, and rotates backgrounds automatically.",
+  "setup": "App (Android) — install via F-Droid or GitHub",
+  "difficulty": "easy",
+  "link": "https://github.com/you-apps/WallYou",
+  "repo": "https://github.com/you-apps/WallYou",
+  "logo": "assets/logos/wall-you.png",
+  "screenshot": "assets/screenshots/wall-you.png",
+  "screenshotType": "portrait",
+  "tags": [
+    "install-and-use"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "wallflow",
+  "name": "WallFlow",
+  "category": "utility",
+  "insteadOf": "Zedge / Backdrops",
+  "hook": "Material You wallpaper browser for Wallhaven & Reddit with smart auto-changer and on-device cropping.",
+  "bullets": [
+    "Browse Wallhaven.cc and curated wallpaper subreddits without ads",
+    "Auto-wallpaper changer using saved searches, favorites, or local folders",
+    "Optional Plus edition uses on-device TensorFlow Lite for smart subject cropping"
+  ],
+  "features": [
+    "Wallhaven API",
+    "Reddit feeds",
+    "Auto-changer",
+    "Material You",
+    "No ads"
+  ],
+  "benefits": [
+    "Replaces ad-bloated wallpaper apps with crisp, high-resolution Wallhaven & Reddit curation",
+    "Automatically rotates fresh wallpapers on your schedule",
+    "Supports tablet multi-pane layouts and multi-display setups"
+  ],
+  "setupSteps": [
+    "Install WallFlow from F-Droid, IzzyOnDroid, or GitHub Releases",
+    "Explore Wallhaven or add your favorite wallpaper subreddits",
+    "Enable Auto Wallpaper in settings to rotate favorites or saved queries"
+  ],
+  "details": "WallFlow is a native Jetpack Compose Material 3 wallpaper app built for people tired of Zedge's pop-up ads and paywalled 4K downloads. It connects cleanly to Wallhaven and Reddit, remembers your favorites locally, and can automatically cycle your home or lockscreen wallpaper on a schedule.",
+  "setup": "App (Android) — install APK or via F-Droid",
+  "difficulty": "easy",
+  "link": "https://github.com/ammargitham/WallFlow",
+  "repo": "https://github.com/ammargitham/WallFlow",
+  "logo": "assets/logos/wallflow.png",
+  "screenshot": "assets/screenshots/wallflow.png",
+  "screenshotType": "portrait",
+  "tags": [
+    "install-and-use"
+  ]
+}

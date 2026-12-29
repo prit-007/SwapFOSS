@@ -1,0 +1,41 @@
+{
+  "id": "outertune",
+  "name": "OuterTune",
+  "category": "music",
+  "insteadOf": "YouTube Music / Spotify",
+  "hook": "Material 3 music player & YouTube Music client with synced karaoke lyrics and local file support.",
+  "bullets": [
+    "Streams YouTube Music ad-free alongside your own local audio files in one library",
+    "Word-by-word synced karaoke lyrics (LRC & TTML) and audio normalization",
+    "Background playback, offline caching, and Android Auto support"
+  ],
+  "features": [
+    "Synced lyrics",
+    "Local + streaming",
+    "Material 3",
+    "Android Auto",
+    "GPL-3.0"
+  ],
+  "benefits": [
+    "Combines ad-free YouTube Music streaming with your offline FLAC/MP3 collection",
+    "Rich synced lyrics and custom metadata tag parsing out of the box",
+    "Zero ads, zero subscription fees, zero tracking"
+  ],
+  "setupSteps": [
+    "Download OuterTune from GitHub Releases or IzzyOnDroid",
+    "Grant storage permission if you also want local music files indexed",
+    "Search, stream, or cache tracks for offline listening"
+  ],
+  "details": "OuterTune is an actively maintained Material Design 3 fork of InnerTune that bridges online streaming and local music playback. It lets you stream YouTube Music with zero ads, cache songs for offline commutes, display word-level synced lyrics, and seamlessly blend your local FLAC or MP3 folders into the same clean interface.",
+  "setup": "App (Android) — install APK",
+  "difficulty": "easy",
+  "link": "https://github.com/OuterTune/OuterTune",
+  "repo": "https://github.com/OuterTune/OuterTune",
+  "logo": "assets/logos/outertune.png",
+  "screenshot": "assets/screenshots/outertune.jpg",
+  "screenshotType": "portrait",
+  "tags": [
+    "install-and-use",
+    "offline-first"
+  ]
+}

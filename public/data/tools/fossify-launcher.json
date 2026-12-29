@@ -1,0 +1,41 @@
+{
+  "id": "fossify-launcher",
+  "name": "Fossify Launcher",
+  "category": "utility",
+  "insteadOf": "Stock OEM Launchers",
+  "hook": "Lightweight, zero-ad Material You home screen from the Fossify suite.",
+  "bullets": [
+    "Clean, distraction-free home screen and app drawer with zero bloat",
+    "Supports custom accent colors, Material You theming, and hidden apps",
+    "Tiny footprint with zero internet permissions or background tracking"
+  ],
+  "features": [
+    "Zero permissions",
+    "Material You",
+    "App hiding",
+    "Lightweight",
+    "FOSS"
+  ],
+  "benefits": [
+    "Replaces ad-injected OEM launchers with a fast, predictable home screen",
+    "Never phones home — works 100% offline with zero trackers",
+    "Consistent with the rest of the Fossify open-source Android app suite"
+  ],
+  "setupSteps": [
+    "Install Fossify Launcher from F-Droid or GitHub Releases",
+    "Choose it as your default Home app in Android settings",
+    "Customize colors, grid columns, and hidden apps in Launcher Settings"
+  ],
+  "details": "Fossify Launcher is the community-maintained, open-source continuation of Simple Launcher. It strips away news feeds, sponsored app recommendations, and heavy animations in favor of a fast, battery-friendly home screen with Material You colors, custom grid sizing, and built-in app hiding.",
+  "setup": "App (Android) — set as default launcher",
+  "difficulty": "easy",
+  "link": "https://github.com/FossifyOrg/Launcher",
+  "repo": "https://github.com/FossifyOrg/Launcher",
+  "logo": "assets/logos/fossify-launcher.png",
+  "screenshot": "assets/screenshots/fossify-launcher.png",
+  "screenshotType": "portrait",
+  "tags": [
+    "install-and-use",
+    "offline-first"
+  ]
+}

@@ -259,7 +259,7 @@ test("preview back button redirects to batch card last position and syncs preset
   await expect(targetCard).toBeVisible();
 
   // Switch preset to square (instagram) and theme to light
-  await targetCard.locator(".batch-select").selectOption("instagram");
+  await targetCard.locator(".batch-select").first().selectOption("instagram");
   await targetCard.locator(".batch-theme-toggle").click();
 
   // Click Preview
@@ -270,10 +270,10 @@ test("preview back button redirects to batch card last position and syncs preset
   await expect(page).toHaveURL(/preset=instagram/);
   await expect(page).toHaveURL(/theme=light/);
 
-  // Verify preview stage rendered light theme (white bg)
+  // Verify preview stage rendered light theme (warm editorial paper bg)
   const exportCard = page.locator("#stage .export-card");
   await expect(exportCard).toBeVisible();
-  await expect(exportCard).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(exportCard).toHaveCSS("background-color", "rgb(246, 244, 238)");
 
   // Click Back button in slide toolbar
   const backBtn = page.locator("#slide-back");
@@ -588,6 +588,28 @@ test("browse hero live swap showcase and card stack bookmark work interactively"
   await stackBtn.click();
   await expect(stackBtn).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".nav-stack-badge")).toContainText("1");
+});
+
+test("posts page filters posts and customizes card look in sync with preview", async ({ page }) => {
+  await page.goto("batch");
+  await expect(page.locator(".batch-post-card").first()).toBeVisible();
+  const totalCards = await page.locator(".batch-post-card").count();
+  expect(totalCards).toBeGreaterThan(5);
+
+  // Filter by search
+  await page.locator(".batch-search-input").fill("Makeover");
+  const filteredCards = await page.locator(".batch-post-card").count();
+  expect(filteredCards).toBeGreaterThan(0);
+  expect(filteredCards).toBeLessThan(totalCards);
+  await page.locator(".batch-search-input").fill("");
+
+  // Switch card look to Terminal on first card and open Preview
+  const firstCard = page.locator(".batch-post-card").first();
+  await firstCard.locator(".batch-style-select").selectOption("terminal");
+  await firstCard.locator(".batch-post-preview").click();
+
+  await expect(page).toHaveURL(/style=terminal/);
+  await expect(page.locator("#stage .export-card")).toHaveAttribute("data-card-style", "terminal");
 });
 
 test.describe("mobile viewport", () => {

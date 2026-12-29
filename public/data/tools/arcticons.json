@@ -1,0 +1,41 @@
+{
+  "id": "arcticons",
+  "name": "Arcticons",
+  "category": "utility",
+  "insteadOf": "Paid Play Store Icon Packs",
+  "hook": "8,300+ handcrafted monochrome line icons in Dark, Light, and Material You flavors.",
+  "bullets": [
+    "Over 8,300 consistent line-art icons covering mainstream and FOSS apps",
+    "Includes Arcticons Dark, Light, Material You, and Black editions",
+    "Community-driven requests and regular updates via F-Droid"
+  ],
+  "features": [
+    "8,300+ icons",
+    "Material You",
+    "Monochrome",
+    "Dark & Light",
+    "GPL-3.0"
+  ],
+  "benefits": [
+    "Instantly unifies a cluttered home screen into a calm, cohesive line-art aesthetic",
+    "Adapts automatically to your wallpaper colors in the Material You edition",
+    "Completely free and open-source — no in-app purchases or icon request paywalls"
+  ],
+  "setupSteps": [
+    "Install Arcticons (Dark, Light, or You) from F-Droid or GitHub",
+    "Open your custom launcher (Lawnchair, Kvaesitso, or Fossify Launcher)",
+    "Select Arcticons under Icon Pack settings and apply"
+  ],
+  "details": "Arcticons is one of the largest open-source icon packs ever built. Designed around crisp 1px monochrome strokes, it strips away jarring brand colors and uneven icon shapes so your home screen feels intentional. Available in Dark, Light, and Material You variants, it pairs effortlessly with Lawnchair, Kvaesitso, and Fossify Launcher.",
+  "setup": "Icon pack (Android) — apply inside any custom launcher",
+  "difficulty": "easy",
+  "link": "https://arcticons.com",
+  "repo": "https://github.com/Arcticons-Team/Arcticons",
+  "logo": "assets/logos/arcticons.png",
+  "screenshot": "assets/screenshots/arcticons.jpg",
+  "screenshotType": "portrait",
+  "tags": [
+    "plug-and-play",
+    "offline-first"
+  ]
+}

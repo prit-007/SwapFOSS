@@ -1,0 +1,40 @@
+{
+  "id": "libretube",
+  "name": "LibreTube",
+  "category": "media",
+  "insteadOf": "YouTube App",
+  "hook": "Privacy-focused Material You YouTube client powered by Piped with SponsorBlock and downloads.",
+  "bullets": [
+    "Streams YouTube via Piped instances so Google never sees your IP or watch history",
+    "Built-in SponsorBlock, Return YouTube Dislike, background play, and offline downloads",
+    "Clean Material Design 3 interface with local subscriptions and playlists"
+  ],
+  "features": [
+    "Piped proxy",
+    "SponsorBlock",
+    "Background play",
+    "Material You",
+    "GPL-3.0"
+  ],
+  "benefits": [
+    "Watch YouTube completely ad-free without signing into a Google account",
+    "Automatically skips sponsored segments, intros, and interaction reminders",
+    "Import your existing subscriptions easily via Google Takeout"
+  ],
+  "setupSteps": [
+    "Install LibreTube from F-Droid or GitHub Releases",
+    "Pick a fast Piped instance during onboarding",
+    "Import subscriptions or browse trending and subscribe locally"
+  ],
+  "details": "LibreTube is a modern, Material You YouTube frontend for Android that routes requests through open-source Piped servers instead of connecting directly to Google. You get ad-free playback, SponsorBlock integration, audio-only background streaming, picture-in-picture, and local playlists without any Google Play Services dependency.",
+  "setup": "App (Android) — install APK or via F-Droid",
+  "difficulty": "easy",
+  "link": "https://libretube.dev",
+  "repo": "https://github.com/libre-tube/LibreTube",
+  "logo": "assets/logos/libretube.png",
+  "screenshot": "assets/screenshots/libretube.png",
+  "screenshotType": "landscape",
+  "tags": [
+    "install-and-use"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "iconify",
+  "name": "Iconify",
+  "category": "utility",
+  "insteadOf": "SystemUI Tuner / Paid Substratum Themes",
+  "hook": "Deep Android 12+ makeover tool for Quick Settings, status bar, lockscreen clocks, and icon shapes.",
+  "bullets": [
+    "Customize Quick Settings tile shapes, gradients, and blur effects",
+    "Change system-wide icon shapes, battery styles, and lockscreen clocks",
+    "Works with Root/Magisk/KernelSU and includes Shizuku support for select tweaks"
+  ],
+  "features": [
+    "System theming",
+    "Quick Settings",
+    "Lockscreen clocks",
+    "Monet engine",
+    "Open-source"
+  ],
+  "benefits": [
+    "Transforms Android's system UI far beyond what launchers can touch",
+    "Fine-tune Material You Monet palettes, transparency, and header clocks",
+    "Free and open-source — no paid theme store subscriptions"
+  ],
+  "setupSteps": [
+    "Download Iconify from GitHub Releases",
+    "Grant Root (or Shizuku for supported non-root modules) when prompted",
+    "Pick your Quick Settings style, icon shape, or lockscreen clock and apply"
+  ],
+  "details": "Iconify is the go-to open-source customization engine for Android 12 and newer. While launchers only skin your home screen, Iconify reaches into SystemUI to let you restyle Quick Settings panels, brightness sliders, status bar icons, Monet color generation, and custom lockscreen clocks.",
+  "setup": "App (Android 12+) — Root / LSPosed or Shizuku",
+  "difficulty": "hard",
+  "link": "https://github.com/Mahmud0808/Iconify",
+  "repo": "https://github.com/Mahmud0808/Iconify",
+  "logo": "assets/logos/iconify.png",
+  "screenshot": "assets/screenshots/iconify.png",
+  "screenshotType": "portrait",
+  "tags": [
+    "install-and-use",
+    "plug-and-play"
+  ]
+}
