@@ -174,10 +174,10 @@ test("batch export rejects a wrong PIN and accepts the right one", async ({ page
   await expect(firstCard.locator(".batch-pin-input")).toHaveClass(/batch-pin-error/);
 
   await firstCard.locator(".batch-pin-input").fill("swapfoss2026");
-  const [download] = await Promise.all([
-    page.waitForEvent("download", { timeout: 40_000 }),
-    firstCard.locator(".batch-download-btn").click(),
-  ]);
+  const downloadPromise = page.waitForEvent("download", { timeout: 40_000 });
+  await firstCard.locator(".batch-download-btn").click();
+  await expect(firstCard.locator(".batch-download-progress")).toBeVisible();
+  const download = await downloadPromise;
   expect(download.suggestedFilename()).toMatch(/^post-\d{3}\.zip$/);
 });
 
@@ -504,17 +504,21 @@ test("batch page interactive Post Studio toggles, switches platforms and angles,
 
   // Switch back to LinkedIn and select Tech angle
   await firstCard.locator(".studio-tab", { hasText: "LinkedIn" }).click();
-  await firstCard.locator(".studio-angle-btn", { hasText: "Tech" }).click();
-  await expect(firstCard.locator(".studio-angle-btn.active")).toContainText("Tech");
+  await firstCard.locator(".studio-angles .studio-angle-btn", { hasText: "Tech" }).click();
+  await expect(firstCard.locator(".studio-angles .studio-angle-btn.active")).toContainText("Tech");
   const techText = await textarea.inputValue();
   expect(techText).toContain("Software architecture matters");
 
   // Custom edit and reset
   await textarea.fill("Custom user edit test string");
   await expect(firstCard.locator(".studio-stats")).toContainText("5 words");
-  await firstCard.locator(".studio-reset-btn").click();
+  await firstCard.locator(".studio-reset-btn", { hasText: "Reset" }).click();
   const resetText = await textarea.inputValue();
   expect(resetText).toContain("Software architecture matters");
+
+  // Toggle hashtags off
+  await firstCard.locator(".studio-toggles .studio-angle-btn", { hasText: "Hashtags" }).click();
+  expect(await textarea.inputValue()).not.toContain("#OpenSource");
 
   // Toggle close
   await firstCard.locator(".batch-caption-btn").click();
@@ -580,6 +584,13 @@ test("browse hero live swap showcase and card stack bookmark work interactively"
   const initialName = await showcase.locator(".showcase-to-name").innerText();
   await showcase.locator(".showcase-next-btn").click();
   await expect(showcase.locator(".showcase-to-name")).not.toHaveText(initialName);
+  await showcase.locator(".showcase-icon-btn").click();
+  await expect(showcase.locator(".showcase-to-name")).toHaveText(initialName);
+
+  // Bookmark from hero showcase
+  await showcase.locator(".showcase-stack-btn").click();
+  await expect(page.locator(".nav-stack-badge")).toContainText("1");
+  await showcase.locator(".showcase-stack-btn").click();
 
   // Bookmark first card from browse grid
   const firstCard = page.locator(".swap-card").first();

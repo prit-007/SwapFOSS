@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { PRESETS, typeScale } from "./presets";
 import { highlightHtml } from "./highlight";
-import { generateCaption, generateNarrative } from "./caption";
+import { generateCaption, generateNarrative, getPlatformMeta } from "./caption";
 import type { Post, Tool } from "@/types";
 
 describe("PRESETS", () => {
@@ -136,6 +136,40 @@ describe("generateCaption and narrative generators", () => {
     const instagram = generateNarrative(post, tools, { platform: "instagram" });
     expect(instagram).toContain("Swipe left for the visual breakdown");
     expect(instagram).toContain("• Jellyfin (swaps Plex / Netflix)");
+  });
+
+  it("supports includeLinks and includeHashtags toggles plus deep-dive angles", () => {
+    const noTags = generateNarrative(post, tools, {
+      platform: "linkedin",
+      angle: "story",
+      includeHashtags: false,
+      includeLinks: false,
+    });
+    expect(noTags).not.toContain("#OpenSource");
+    expect(noTags).not.toContain("https://");
+
+    const withLinks = generateNarrative(post, tools, {
+      platform: "linkedin",
+      angle: "story",
+      includeLinks: true,
+    });
+    expect(withLinks).toContain("https://github.com/jellyfin/jellyfin");
+
+    const deepPost = {
+      ...post,
+      format: "deep-dive" as const,
+      tools: ["jellyfin"],
+    };
+    const deepTech = generateNarrative(deepPost, [tools[0]], { platform: "linkedin", angle: "tech" });
+    expect(deepTech).toContain("Architecture");
+    const deepQuick = generateNarrative(deepPost, [tools[0]], { platform: "linkedin", angle: "quick" });
+    expect(deepQuick).toContain("Quick switch");
+  });
+
+  it("exposes platform character limits via getPlatformMeta", () => {
+    expect(getPlatformMeta("linkedin").limit).toBe(3000);
+    expect(getPlatformMeta("twitter").limit).toBe(280);
+    expect(getPlatformMeta("instagram").limit).toBe(2200);
   });
 });
 

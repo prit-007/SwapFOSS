@@ -82,6 +82,45 @@ function nextShowcase() {
   if (!showcaseTools.value.length) return;
   showcaseIndex.value = (showcaseIndex.value + 1) % showcaseTools.value.length;
 }
+
+function prevShowcase() {
+  if (!showcaseTools.value.length) return;
+  showcaseIndex.value =
+    (showcaseIndex.value - 1 + showcaseTools.value.length) % showcaseTools.value.length;
+}
+
+const activeShowcaseStars = computed(() =>
+  activeShowcase.value?.stars ? formatStars(activeShowcase.value.stars) : "",
+);
+
+const activeShowcaseTag = computed(() => {
+  const firstTag = activeShowcase.value?.tags?.[0];
+  return firstTag ? PRIMARY_TAG_MAP[firstTag] || null : null;
+});
+
+function toggleShowcaseStack() {
+  if (!activeShowcase.value) return;
+  const added = stack.toggle(activeShowcase.value.id);
+  toast.show(
+    added
+      ? `${activeShowcase.value.name} added to My Stack`
+      : `${activeShowcase.value.name} removed from My Stack`,
+    { icon: added ? "tick-04" : "delete-02" },
+  );
+}
+
+const hasActiveFilters = computed(
+  () => Boolean(q.value.trim()) || category.value !== "all" || currentTag.value !== "all",
+);
+
+async function copyFilterLink() {
+  try {
+    await navigator.clipboard.writeText(window.location.href);
+    toast.show("Filter link copied", { icon: "copy-01" });
+  } catch {
+    toast.show("Couldn't copy link", { tone: "error" });
+  }
+}
 const resultLabel = computed(() =>
   shown.value.length === total.value
     ? `${total.value} tools`
@@ -334,6 +373,14 @@ watch(
         <div class="showcase-header">
           <span class="showcase-label">Featured swap</span>
           <div class="showcase-controls">
+            <button
+              type="button"
+              class="showcase-icon-btn"
+              aria-label="Previous featured swap"
+              @click="prevShowcase"
+            >
+              <AppIcon name="arrow-left-01" :size="14" />
+            </button>
             <span class="showcase-counter">{{ showcaseIndex + 1 }} / {{ showcaseTools.length }}</span>
             <button
               type="button"
@@ -367,14 +414,47 @@ watch(
               <span class="showcase-cat">{{ activeShowcaseCat.label }}</span>
             </div>
             <p class="showcase-hook">{{ activeShowcase.hook }}</p>
-            <div class="showcase-footer">
+            <div class="showcase-meta-row">
+              <span v-if="activeShowcaseTag" class="showcase-meta-pill">
+                <AppIcon :name="activeShowcaseTag.icon" :size="12" />
+                {{ activeShowcaseTag.label }}
+              </span>
+              <span v-if="activeShowcaseStars" class="showcase-meta-pill">
+                <AppIcon name="star" :size="12" />
+                {{ activeShowcaseStars }}
+              </span>
               <span class="showcase-setup">{{ activeShowcase.setup }}</span>
+            </div>
+            <div class="showcase-footer">
+              <button
+                type="button"
+                class="showcase-stack-btn"
+                :class="{ active: stack.has(activeShowcase.id) }"
+                @click="toggleShowcaseStack"
+              >
+                <AppIcon :name="stack.has(activeShowcase.id) ? 'tick-04' : 'star'" :size="13" />
+                {{ stack.has(activeShowcase.id) ? "In My Stack" : "Add to Stack" }}
+              </button>
               <RouterLink :to="`/tool/${activeShowcase.id}`" class="showcase-link">
                 Open dossier <AppIcon name="arrow-right-01" :size="13" />
               </RouterLink>
             </div>
           </div>
         </Transition>
+
+        <div class="showcase-dots" role="tablist" aria-label="Featured swap slides">
+          <button
+            v-for="(item, idx) in showcaseTools"
+            :key="item.id"
+            type="button"
+            role="tab"
+            :aria-selected="idx === showcaseIndex"
+            :aria-label="`Show ${item.name}`"
+            class="showcase-dot"
+            :class="{ active: idx === showcaseIndex }"
+            @click="showcaseIndex = idx"
+          ></button>
+        </div>
       </div>
     </div>
   </section>
@@ -487,6 +567,47 @@ watch(
       </button>
     </div>
 
+    <div v-if="hasActiveFilters" class="active-filters-bar">
+      <div class="active-filters-chips">
+        <span class="active-filters-label">Active:</span>
+        <button
+          v-if="q.trim()"
+          type="button"
+          class="active-filter-chip"
+          @click="clearSearch"
+        >
+          Search: “{{ q.trim() }}”
+          <AppIcon name="cancel-01" :size="11" />
+        </button>
+        <button
+          v-if="currentTag !== 'all'"
+          type="button"
+          class="active-filter-chip"
+          @click="selectTag('all')"
+        >
+          Type: {{ PRIMARY_TAG_MAP[currentTag]?.label || currentTag }}
+          <AppIcon name="cancel-01" :size="11" />
+        </button>
+        <button
+          v-if="category !== 'all'"
+          type="button"
+          class="active-filter-chip"
+          @click="selectCategory('all')"
+        >
+          Category: {{ catalog.categories[category]?.label || category }}
+          <AppIcon name="cancel-01" :size="11" />
+        </button>
+      </div>
+      <div class="active-filters-actions">
+        <button type="button" class="active-filter-action" @click="copyFilterLink">
+          <AppIcon name="share-01" :size="12" /> Copy link
+        </button>
+        <button type="button" class="active-filter-action" @click="clearAll()">
+          <AppIcon name="refresh-01" :size="12" /> Reset all
+        </button>
+      </div>
+    </div>
+
     <LoadError v-if="catalog.error" what="tools" @retry="catalog.load()" />
     <SkeletonGrid v-else-if="catalog.loading && !catalog.tools.length" />
     <div v-else class="grid" :class="{ list: view === 'list' }" :aria-busy="false">
@@ -556,7 +677,7 @@ watch(
     </div>
 
     <div v-reveal class="caption-box">
-      <span class="caption-label">Suggested post caption</span>
+      <span class="caption-label">Share SwapFOSS ({{ total }} tools · {{ filterIds.length - 1 }} categories)</span>
       <p>{{ captionText }}</p>
       <button id="copy-caption-btn" @click="copyCaption">
         <AppIcon name="copy-01" /> {{ captionCopied ? "Copied!" : "Copy caption" }}

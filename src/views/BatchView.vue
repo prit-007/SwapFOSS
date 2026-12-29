@@ -9,6 +9,7 @@ import { CARD_STYLES, PRESETS, type CardStyle, type PresetKey } from "@/export/p
 import { buildPostZip } from "@/export/post-zip";
 import {
   generateNarrative,
+  getPlatformMeta,
   type NarrativePlatform,
   type NarrativeAngle,
 } from "@/export/narrative";
@@ -43,6 +44,8 @@ interface StudioItem {
   visible: boolean;
   platform: NarrativePlatform;
   angle: NarrativeAngle;
+  includeLinks: boolean;
+  includeHashtags: boolean;
   customText: Record<string, string>;
   copied: boolean;
 }
@@ -184,7 +187,7 @@ async function download(postId: string) {
   }
   const post = posts.value.find((p) => p.id === postId);
   if (!post) return;
-  progress[postId] = { active: true, pct: 0, label: "", done: false };
+  progress[postId] = { active: true, pct: 5, label: "Preparing slides…", done: false };
   try {
     const { blob } = await buildPostZip({
       post,
@@ -195,7 +198,8 @@ async function download(postId: string) {
       cardStyle: batch.styleFor(postId),
       brandHandle: batch.brandHandle,
       onProgress: (cur, tot, msg) => {
-        progress[postId] = { active: true, pct: (cur / tot) * 100, label: `${msg} ${cur}/${tot}`, done: false };
+        const pct = msg === "Packaging ZIP" ? 96 : Math.max(8, Math.round((cur / tot) * 92));
+        progress[postId] = { active: true, pct, label: `${msg} (${cur}/${tot})`, done: false };
       },
     });
     downloadBlob(blob, `${postId}.zip`);
@@ -214,6 +218,8 @@ function ensureStudio(postId: string): StudioItem {
       visible: false,
       platform: "linkedin",
       angle: "story",
+      includeLinks: false,
+      includeHashtags: true,
       customText: {},
       copied: false,
     };
@@ -249,6 +255,8 @@ function getStudioText(postId: string): string {
   return generateNarrative(post, toolsFor(post), {
     platform: s.platform,
     angle: s.angle,
+    includeLinks: s.includeLinks,
+    includeHashtags: s.includeHashtags,
   });
 }
 
@@ -288,10 +296,31 @@ async function copyStudio(postId: string) {
   }
 }
 
-function getStats(text: string) {
+function getStats(text: string, platform: NarrativePlatform) {
   const chars = text.length;
   const words = text.trim() ? text.trim().split(/\s+/).length : 0;
-  return { chars, words };
+  const meta = getPlatformMeta(platform);
+  const overLimit =
+    platform === "twitter"
+      ? text.split(/\n\s*---\s*\n/).some((chunk) => chunk.trim().length > meta.limit)
+      : chars > meta.limit;
+  return { chars, words, limit: meta.limit, tip: meta.tip, overLimit, fileExt: meta.fileExt };
+}
+
+function toggleStudioOption(postId: string, opt: "includeLinks" | "includeHashtags") {
+  const s = ensureStudio(postId);
+  s[opt] = !s[opt];
+  const key = getStudioKey(s.platform, s.angle);
+  delete s.customText[key];
+}
+
+function downloadStudio(postId: string) {
+  const s = ensureStudio(postId);
+  const text = getStudioText(postId);
+  const meta = getPlatformMeta(s.platform);
+  const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+  downloadBlob(blob, `${postId}-${s.platform}.${meta.fileExt}`);
+  toast.show(`Saved ${postId}-${s.platform}.${meta.fileExt}`, { icon: "download-01" });
 }
 function scrollToCard() {
   const hash = route.hash;
@@ -599,19 +628,22 @@ watch(
                 ></span>
               </span>
               <span class="batch-progress-label" role="status" aria-live="polite">
-                <AppIcon
-                  v-if="progress[post.id]?.done"
-                  name="tick-04"
-                  :size="14"
-                  class="dl-check-pop"
-                />
-                <AppIcon
-                  v-else
-                  name="refresh-01"
-                  :size="13"
-                  class="dl-spin"
-                />
-                {{ progress[post.id]?.label }}
+                <span class="batch-progress-step">
+                  <AppIcon
+                    v-if="progress[post.id]?.done"
+                    name="tick-04"
+                    :size="14"
+                    class="dl-check-pop"
+                  />
+                  <AppIcon
+                    v-else
+                    name="refresh-01"
+                    :size="13"
+                    class="dl-spin"
+                  />
+                  <span>{{ progress[post.id]?.label }}</span>
+                </span>
+                <span class="batch-progress-pct">{{ Math.round(progress[post.id]?.pct || 0) }}%</span>
               </span>
             </span>
           </button>
@@ -641,18 +673,41 @@ watch(
                   {{ p.label }}
                 </button>
               </div>
-              <div v-if="currentPlatform(post.id) === 'linkedin'" class="studio-angles">
-                <span class="studio-angle-label">Angle:</span>
-                <button
-                  v-for="a in LINKEDIN_ANGLES"
-                  :key="a.key"
-                  type="button"
-                  class="studio-angle-btn"
-                  :class="{ active: currentAngle(post.id) === a.key }"
-                  @click="setAngle(post.id, a.key)"
-                >
-                  {{ a.label }}
-                </button>
+              <div class="studio-options-row">
+                <div v-if="currentPlatform(post.id) === 'linkedin'" class="studio-angles">
+                  <span class="studio-angle-label">Angle:</span>
+                  <button
+                    v-for="a in LINKEDIN_ANGLES"
+                    :key="a.key"
+                    type="button"
+                    class="studio-angle-btn"
+                    :class="{ active: currentAngle(post.id) === a.key }"
+                    @click="setAngle(post.id, a.key)"
+                  >
+                    {{ a.label }}
+                  </button>
+                </div>
+                <div class="studio-toggles">
+                  <button
+                    type="button"
+                    class="studio-angle-btn"
+                    :class="{ active: studios[post.id]?.includeLinks }"
+                    :aria-pressed="studios[post.id]?.includeLinks"
+                    @click="toggleStudioOption(post.id, 'includeLinks')"
+                  >
+                    Links
+                  </button>
+                  <button
+                    v-if="currentPlatform(post.id) !== 'reddit'"
+                    type="button"
+                    class="studio-angle-btn"
+                    :class="{ active: studios[post.id]?.includeHashtags }"
+                    :aria-pressed="studios[post.id]?.includeHashtags"
+                    @click="toggleStudioOption(post.id, 'includeHashtags')"
+                  >
+                    Hashtags
+                  </button>
+                </div>
               </div>
             </div>
             <div class="studio-editor-wrap">
@@ -665,10 +720,17 @@ watch(
               ></textarea>
             </div>
             <div class="studio-footer">
-              <div class="studio-stats">
-                <span>{{ getStats(getStudioText(post.id)).chars }} chars</span>
+              <div
+                class="studio-stats"
+                :class="{ 'is-over': getStats(getStudioText(post.id), currentPlatform(post.id)).overLimit }"
+                :title="getStats(getStudioText(post.id), currentPlatform(post.id)).tip"
+              >
+                <span>
+                  {{ getStats(getStudioText(post.id), currentPlatform(post.id)).chars.toLocaleString() }} /
+                  {{ getStats(getStudioText(post.id), currentPlatform(post.id)).limit.toLocaleString() }} chars
+                </span>
                 <span>·</span>
-                <span>{{ getStats(getStudioText(post.id)).words }} words</span>
+                <span>{{ getStats(getStudioText(post.id), currentPlatform(post.id)).words }} words</span>
               </div>
               <div class="studio-actions">
                 <button
@@ -678,6 +740,14 @@ watch(
                   @click="resetStudio(post.id)"
                 >
                   <AppIcon name="refresh-01" :size="12" /> Reset
+                </button>
+                <button
+                  type="button"
+                  class="studio-reset-btn"
+                  title="Download caption file"
+                  @click="downloadStudio(post.id)"
+                >
+                  <AppIcon name="download-01" :size="12" /> .{{ getStats(getStudioText(post.id), currentPlatform(post.id)).fileExt }}
                 </button>
                 <button
                   type="button"
