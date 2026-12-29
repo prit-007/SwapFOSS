@@ -172,7 +172,21 @@ describe("customized card styles", () => {
     expect(terminal).toContain('data-card-style="terminal"');
     expect(terminal).toContain("$ swap --from");
 
-    const bold = outroCardHTML(samplePost, { width: 1080, height: 1350, label: "LinkedIn" }, false, 3, "bold");
+    const bold = outroCardHTML(samplePost, { width: 1080, height: 1350, label: "LinkedIn" }, false, 3, "bold", "@prit_007");
     expect(bold).toContain('data-card-style="bold"');
+    expect(bold).toContain("@prit_007");
+  });
+
+  it("renders a 2-column split layout for portrait mobile screenshots", () => {
+    const mobileTool = {
+      ...sampleTool,
+      screenshot: "assets/screenshots/lawnchair.jpg",
+      screenshotType: "portrait" as const,
+      features: ["Material You", "No ads"],
+      setupSteps: ["Install APK", "Set as home"],
+    };
+    const html = toolCardHTML(mobileTool, cat, { width: 1080, height: 1350, label: "LinkedIn" }, false, { index: 2, total: 3 }, "editorial", "@prit_007");
+    expect(html).toContain('data-layout="portrait-split"');
+    expect(html).toContain("@prit_007");
   });
 });

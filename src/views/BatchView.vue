@@ -17,6 +17,7 @@ import { downloadBlob } from "@/export/render";
 import LoadError from "@/components/common/LoadError.vue";
 import AppIcon from "@/components/common/AppIcon.vue";
 import SkeletonPosts from "@/components/batch/SkeletonPosts.vue";
+import LiveSlidePreview from "@/components/batch/LiveSlidePreview.vue";
 import { useToast } from "@/composables/useToast";
 import type { Post, Tool } from "@/types";
 import type { IconName } from "@/icons";
@@ -192,6 +193,7 @@ async function download(postId: string) {
       presetKey: batch.presetFor(postId),
       lightTheme: batch.themeFor(postId),
       cardStyle: batch.styleFor(postId),
+      brandHandle: batch.brandHandle,
       onProgress: (cur, tot, msg) => {
         progress[postId] = { active: true, pct: (cur / tot) * 100, label: `${msg} ${cur}/${tot}`, done: false };
       },
@@ -399,6 +401,17 @@ watch(
         <AppIcon class="batch-theme-icon" :name="batch.bulkTheme ? 'moon-01' : 'sun-01'" />
         <span class="batch-theme-label">{{ batch.bulkTheme ? "Dark" : "Light" }}</span>
       </button>
+      <label class="batch-brand-field">
+        <span class="batch-brand-label">Brand</span>
+        <input
+          type="text"
+          class="batch-brand-input"
+          :value="batch.brandHandle"
+          placeholder="SwapFOSS"
+          aria-label="Custom brand handle"
+          @input="batch.setBrandHandle(($event.target as HTMLInputElement).value)"
+        />
+      </label>
       <label class="batch-bulk-check">
         <input type="checkbox" :checked="batch.pinRemember" @change="onPinRemember" />
         Fill PIN for this session
@@ -459,11 +472,15 @@ watch(
             </RouterLink>
           </div>
         </div>
-        <div class="batch-post-intro rounded-xl bg-white/[0.03] ring-1 ring-white/10">
-          <span class="batch-intro-eyebrow">{{ post.intro.eyebrow }}</span>
-          <p class="batch-intro-headline">{{ post.intro.headline }}</p>
-          <p class="batch-intro-subhead">{{ post.intro.subhead }}</p>
-        </div>
+        <LiveSlidePreview
+          :post="post"
+          :tools="toolsFor(post)"
+          :categories="catalog.categories"
+          :preset-key="batch.presetFor(post.id)"
+          :light-theme="batch.themeFor(post.id)"
+          :card-style="batch.styleFor(post.id)"
+          :brand-handle="batch.brandHandle"
+        />
         <div class="batch-swaps-strip">
           <span
             v-for="t in toolsFor(post)"

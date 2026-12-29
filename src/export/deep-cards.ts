@@ -132,6 +132,7 @@ export interface DeepCardOptions {
   preset?: Preset;
   light?: boolean;
   cardStyle?: CardStyle;
+  brandHandle?: string;
 }
 
 /**
@@ -142,11 +143,12 @@ export function deepCardHTML(
   part: DeepPart,
   tool: Tool,
   cat: Category | undefined,
-  { index, total, preset = PRESETS.linkedin, light = false, cardStyle = "editorial" }: DeepCardOptions,
+  { index, total, preset = PRESETS.linkedin, light = false, cardStyle = "editorial", brandHandle = "SwapFOSS" }: DeepCardOptions,
 ): string {
   const counter = `${String(index).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
   const catColor = cat?.color ?? "#FF5A5F";
   const accent = cardStyle === "terminal" ? (light ? "#059669" : "#34D399") : catColor;
+  const safeBrand = escapeHtml(brandHandle.trim() || "SwapFOSS");
   const bg =
     cardStyle === "terminal"
       ? light
@@ -174,7 +176,7 @@ export function deepCardHTML(
       : "";
   return `
     <div class="export-card deep deep-${part}" data-theme="${light ? "light" : "dark"}" data-card-style="${cardStyle}" style="--cat-color:${accent}; background-color:${bg}; color:${text}; width:${preset.width}px; height:${preset.height}px; position:relative; overflow:hidden; border-radius:24px; border:1px solid ${border};">
-      <div style="position:absolute;top:0;left:0;right:0;height:${cardStyle === "bold" ? 10 : 4}px;background:${accent};z-index:4;"></div>
+      <div style="position:absolute;top:0;left:0;right:0;height:${cardStyle === "bold" ? 12 : 4}px;background:${accent};z-index:4;"></div>
       ${bgGrid}
       <div class="deep-topbar" style="position:relative;z-index:2;padding-bottom:16px;border-bottom:1px solid ${border};">
         <span class="deep-kicker" style="background:${panel};border:1px solid ${border};color:${accent};font-weight:600;border-radius:6px;">${cardStyle === "terminal" ? `$ cat ${part}.md` : kickerFor(part)}</span>
@@ -185,7 +187,7 @@ export function deepCardHTML(
       </div>
       <div class="export-footer" style="position:relative;z-index:2;border-color:${border};font-family:var(--font-mono);">
         <span class="meta">${escapeHtml(host(tool.link))}</span>
-        <span class="meta" style="display:inline-flex;align-items:center;gap:6px;"><span style="width:7px;height:7px;border-radius:2px;background:${accent};"></span>SwapFOSS</span>
+        <span class="meta" style="display:inline-flex;align-items:center;gap:6px;"><span style="width:7px;height:7px;border-radius:2px;background:${accent};"></span>${safeBrand}</span>
       </div>
     </div>
   `;
