@@ -1,0 +1,33 @@
+{
+  "id": "healthvietnam",
+  "name": "Health Vietnam",
+  "category": "utility",
+  "insteadOf": "UpToDate / MDCalc Pro (paywalled clinical calculators & reference suites)",
+  "hook": "Run 60 browser-private clinical calculators, 52 health quizzes, and a 134,700+ medical facility directory with zero sign-up or PHI tracking.",
+  "bullets": [
+    "60 clinical, salary, and BHYT calculators run privately in your browser with Zero-PHI telemetry",
+    "52 evidence-based health quizzes across 28 specialties and 134,700+ Vietnam healthcare & insurance facilities",
+    "Zero-auth Remote MCP endpoint (12 read-only tools) plus 5 installable CC-BY-4.0 SKILL.md agent skills across 15 languages"
+  ],
+  "features": [
+    "Browser-private calculators",
+    "Zero-PHI telemetry",
+    "52 health quizzes",
+    "12-tool Remote MCP",
+    "5 SKILL.md agent skills",
+    "15-language directory"
+  ],
+  "setupSteps": [
+    "Open https://healthvietnam.com in any browser to use all 60 calculators, 52 quizzes, and facility lookups without creating an account",
+    "Or connect an MCP-compatible assistant to https://healthvietnam.com/mcp (zero-auth Streamable HTTP, 12 read-only tools)",
+    "Install the 5 CC-BY-4.0 clinical and nutrition SKILL.md packages from github.com/healthvietnam/healthvietnam.com/tree/main/skills"
+  ],
+  "details": "Health Vietnam (v1.2.0) is a free, zero-auth clinical calculator, health quiz, and Vietnam medical facility directory with an open CC-BY-4.0 public repository containing localized guides, public methodology documentation, OpenAPI/MCP schemas, and 5 installable SKILL.md agent workflows (the hosted Cloudflare Workers web application and D1 corpus operate separately from the public skills/schemas repository). All 60 clinical calculators\u2014including WHO Asia-Pacific BMI/TDEE cutoffs plus CKD-EPI 2021 eGFR and ADAG HbA1c\u2014run locally in the browser with Zero-PHI tracking. Educational reference only; not a medical device.",
+  "setup": "Use free in any browser at https://healthvietnam.com or connect via Remote MCP at https://healthvietnam.com/mcp",
+  "difficulty": "easy",
+  "link": "https://healthvietnam.com",
+  "repo": "https://github.com/healthvietnam/healthvietnam.com",
+  "tags": [
+    "plug-and-play"
+  ]
+}
